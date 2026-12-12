@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#050A05">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -137,6 +137,23 @@ img{display:block}
 .home-date{font-size:.67rem;font-weight:500;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem}
 .home-name{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--text)}
 .home-loc{font-size:.77rem;color:var(--t2);margin-top:.4rem;display:flex;align-items:center;gap:.3rem}
+.loc-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.45rem}
+.loc-row .home-loc{margin:0;color:#a2c9a2;line-height:1.45;overflow-wrap:anywhere;text-align:left}
+.loc-row svg{flex-shrink:0}
+.loc-action{min-height:38px;color:var(--gr3);font-size:.74rem;font-weight:600;border:1px solid var(--b3);border-radius:24px;padding:.45rem .8rem;background:var(--bg2);flex-shrink:0}
+.loc-note{font-size:.77rem;line-height:1.5;color:#a2c9a2;overflow-wrap:anywhere}
+.loc-note.warning{color:#efd196}
+.loc-note:empty{display:none}
+.loc-note:not(:empty){margin-top:.45rem}
+#profiles .loc-row{margin-top:0}
+#profiles .pgrid{margin-top:.85rem}
+#profilesEmpty,#profilesCount,#homeEmpty{color:#a2c9a2}
+#homeEmpty{font-size:.82rem;line-height:1.55}
+#locationTools{margin:0 0 1.25rem}
+#locationTools .pa-btn{margin-top:.5rem}
+#locationTools .auth-submit{margin-top:.9rem}
+#locationTools .loc-note{font-size:.82rem}
+#travelCityResults button{width:100%;text-align:left;color:var(--text)}
 .home-gems{display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;padding:.35rem .9rem;background:var(--glow);border:1px solid var(--b2);border-radius:50px;font-size:.72rem;font-weight:600;color:var(--gr2)}
 .sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.85rem}
 .st{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--text);letter-spacing:-.02em}
@@ -436,6 +453,68 @@ img{display:block}
   .me-av-wrap{width:56px;height:56px}
   .me-nm{font-size:1.2rem}
 }
+
+/* Lectura, navegación y controles táctiles */
+:root{--t3:#92ab94;--t2:#aac8ae}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gr3);outline-offset:2px}
+button:disabled{cursor:default;opacity:.65}
+.tb{flex-shrink:0;gap:.65rem;padding-top:calc(.75rem + env(safe-area-inset-top,0px))}
+.tb-logo{margin-right:auto}
+.sheet-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;background:var(--bg1);min-height:54px;margin-bottom:.4rem}
+.sheet-head:after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:var(--b3)}
+.panel-sheet,.terms-sheet{padding-top:0;max-height:92dvh;overscroll-behavior:contain}
+.auth-sheet{max-height:94dvh;overscroll-behavior:contain}
+.auth-submit,.pa-btn,.btn-att,.chat-back,.chat-del-btn,.loc-action,.me-row,.auth-tab{min-height:44px}
+.chat-back,.chat-del-btn{width:44px;height:44px}
+.chat-back svg{width:24px;height:24px}
+#eventChat.screen.active,#chat.screen.active{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.chat-hd{padding-top:calc(.7rem + env(safe-area-inset-top,0px))}
+.chat-in-row textarea{min-width:0;font-size:1rem}
+.bubble{white-space:pre-wrap;overflow-wrap:anywhere;flex-shrink:0}
+.btime{opacity:.8}
+.ev-msg-name{font-size:.8rem;color:var(--gr3);font-weight:600;display:block;margin-bottom:.25rem}
+.bn-dot.show{position:absolute;width:9px;height:9px;border-radius:50%;top:5px;left:calc(50% + 7px);background:var(--gr3)}
+.msg-item.new .msg-prev,.msg-item.new .msg-time{color:var(--gr3);font-weight:600}
+#landing{overflow:auto}
+.land{height:auto;min-height:100dvh;flex-shrink:0;overflow:visible}
+.land-content{padding-top:max(2.2rem,env(safe-area-inset-top));padding-inline:1rem}
+.land-actions{padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
+.land-stats{gap:1.4rem}
+#toast{width:max-content;max-width:90vw;line-height:1.45;white-space:normal;text-align:center;border-radius:15px}
+#connection{position:fixed;left:50%;transform:translateX(-50%);top:env(safe-area-inset-top,0);z-index:420;background:#342c17;color:#ffe6a1;max-height:25dvh;overflow:auto;padding:.4rem .8rem;width:100%;max-width:600px;text-align:center;font-size:.8rem}
+#connection button{color:#fff;text-decoration:underline;padding:.45rem}
+body:has(#connection:not([hidden])) .screen.active{top:60px;height:calc(100dvh - 60px)!important}
+#loaderError{margin:1.2rem;text-align:center}#loaderError button{margin-top:1rem}
+.card-photo{display:block;width:100%;height:100%;object-fit:cover}
+.pc,.pc-body,.pc-acts>*,.pgrid>*{min-width:0}
+.pc{display:flex;flex-direction:column}
+.pc-body{flex:1;display:flex;flex-direction:column;padding:.55rem}
+.pc-acts{margin-top:auto;grid-template-columns:1.12fr 1fr}
+.pc-acts button{font-size:.72rem;min-height:40px;white-space:normal;padding:.4rem .14rem}
+.pc-name span{font:400 .86rem Inter,sans-serif}
+.pc-name,.pc-intent,.plan-card-title,.me-cit,.panel-name,.panel-sub,.loc-note,.msg-name,.mpc-meta,.home-name{overflow-wrap:anywhere}
+.pc-name{font-size:1.04rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-dist{font-size:.74rem;color:white;overflow-wrap:anywhere}
+.pc-img::after{background:linear-gradient(0deg,rgba(0,0,0,.93),rgba(0,0,0,.4) 35%,transparent 70%)}
+.plan-chip-cat{background:rgba(3,20,8,.9);color:#a0efa9}
+.filler, img:not([src]){background:linear-gradient(145deg,var(--s2),var(--bg3));color:var(--t2)}
+.filler{display:grid;place-items:center;font-size:1.6rem}
+.ticket{display:block;margin-top:.55rem;text-align:center;text-decoration:none}
+.btn-att{justify-content:center}.mpc .loc-action{margin:.65rem}
+.mpc-thumb{object-fit:cover}.mpc-item{flex-wrap:wrap}.mpc-info{min-width:98px}
+.mpc-acts{margin-left:auto}.mpc-btn{min-height:36px;padding:.35rem .6rem}
+#panelContent,.plan-card,.plan-chip,.me-bio{overflow-wrap:anywhere}
+.fg input,.fg select,.fg textarea{font-size:1rem;min-width:0}
+.panel-sub,.loc-note,#homePlansNote,.plan-card-meta span,.empty p,.terms-body p,.terms-body li,.fg label{font-size:.87rem!important;line-height:1.55}
+.me-q-sub,.me-trust-badge,.gems-stat span,.pc-intent,.plan-chip-date,.tb-hint{font-size:.72rem}
+#matchPopup{overflow:auto;justify-content:safe center}
+@media(max-width:360px){.pc-acts{grid-template-columns:1fr}.pgrid{gap:.4rem}.land-stats{gap:1rem}.me-scroll{padding-inline:.6rem}.gems-grid{gap:.2rem}.gems-card{padding:.65rem}.gems-stat{padding:.5rem .1rem}.chat-hd{gap:.35rem;padding-inline:.6rem}.loc-action{padding-inline:.5rem}}
+@media(max-height:520px){#me.screen.active{overflow-y:auto}.me-page,.me-scroll{overflow:visible;flex:none}.land-title{font-size:3.6rem}.land-title em{display:inline}.land-badge,.land-div,.land-sub{margin-bottom:.75rem}.land-content{padding-block:1rem .5rem}}
+@media(min-width:740px){.si,.me-page,.chat-box,.chat-in-wrap{width:100%;max-width:940px;margin-inline:auto}.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#plansList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.land-actions{width:100%;max-width:520px;margin-inline:auto}#bottomNav{justify-content:center}.bn{max-width:180px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
 </style>
 </head>
 <body>
@@ -443,7 +522,7 @@ img{display:block}
 <!-- LOADER -->
 <div id="appLoader">
   <div class="ld-logo">Forty<em>Up</em></div>
-  <div class="ld-bar"></div>
+  <div class="ld-bar"></div><div id="loaderError" hidden><p>No pudimos iniciar FortyUp. Revisá tu conexión.</p><button class="loc-action" onclick="location.reload()">Reintentar</button></div>
 </div>
 
 <!-- LANDING -->
@@ -451,7 +530,7 @@ img{display:block}
   <div class="land">
     <div class="land-bg"></div><div class="land-noise"></div><div class="land-lines"></div>
     <div class="land-content">
-      <div class="land-badge"><span class="land-bdot"></span>Exclusivo · Mayores de 40</div>
+      <div class="land-badge"><span class="land-bdot"></span>Exclusivo · 40 años o más</div>
       <div class="land-title">Forty<em>Up</em></div>
       <p class="land-sub">Conexiones auténticas para quienes ya saben lo que quieren de la vida</p>
       <div class="land-div">La comunidad</div>
@@ -473,14 +552,16 @@ img{display:block}
 <div id="home" class="screen">
   <div class="tb">
     <div class="tb-logo">Forty<em>Up</em></div>
-    <img id="topAvatar" class="tb-av" src="" alt="" onclick="go('me')">
+    <img id="topAvatar" aria-label="Mi perfil" class="tb-av" src="" alt="" onclick="go('me')">
   </div>
   <div class="si">
     <div class="home-hdr">
       <div class="home-date" id="homeDate"></div>
       <div class="home-name">Hola, <span id="helloName">—</span></div>
-      <div class="home-loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="cityTop">Tu ciudad</span></div>
-      <div id="travelBanner" style="display:none;margin-top:.4rem;font-size:.7rem;color:var(--gr2)">✈️ Modo viaje activo · <span style="text-decoration:underline;cursor:pointer" onclick="window.showLocationPanel()">volver a mi ubicación</span></div>
+      <div class="loc-row"><button class="home-loc" onclick="showLocationPanel()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="cityTop">Tu ciudad</span></button>
+        <button class="loc-action" onclick="showLocationPanel()">Ubicación</button>
+      </div>
+      <div id="homeLocationNote" class="loc-note warning" role="status"></div>
       <div class="home-gems">💎 <span id="diamAvail">5</span> diamantes disponibles hoy</div>
     </div>
     <div style="margin-bottom:1.35rem">
@@ -489,7 +570,8 @@ img{display:block}
       <div class="plans-row" id="homePlans"></div>
     </div>
     <div>
-      <div class="sh"><div class="st">Perfiles destacados</div><span class="sl" onclick="go('profiles')">Explorar</span></div>
+      <div class="sh"><div class="st" id="homeProfilesTitle">Perfiles destacados</div><span class="sl" onclick="go('profiles')">Explorar</span></div>
+      <div id="homeEmpty" role="status"></div>
       <div class="pgrid" id="homeProfiles"></div>
     </div>
   </div>
@@ -520,10 +602,15 @@ img{display:block}
     <div class="tb-hint" id="profilesCount"></div>
   </div>
   <div class="si">
+    <div class="loc-row">
+      <span id="profileArea" class="home-loc"></span>
+      <button class="loc-action" onclick="showLocationPanel()">Ubicación</button>
+    </div>
+    <div id="profilesLocationNote" class="loc-note warning" role="status"></div>
     <div class="pgrid" id="profilesGrid"></div>
     <div id="profilesEmpty" style="display:none" class="empty">
       <div class="empty-ico">👤</div>
-      <p>No hay perfiles compatibles en tu país todavía.<br>Probá nuevamente más tarde o usá Modo Viaje.</p>
+      <p id="profileMessage" role="status"></p>
     </div>
   </div>
 </div>
@@ -537,7 +624,7 @@ img{display:block}
 <!-- CHAT -->
 <div id="chat" class="screen">
   <div class="chat-hd">
-    <button class="chat-back" onclick="go('messages')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="chat-back" aria-label="Volver" onclick="backScreen()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
     <img id="chatAvatar" class="chat-av" src="" alt="">
     <div class="chat-hd-info">
       <div id="chatName" class="chat-hd-nm">—</div>
@@ -550,10 +637,10 @@ img{display:block}
   <div id="chatBox" class="chat-box"></div>
   <div class="chat-in-wrap">
     <div class="chat-in-row">
-      <textarea id="chatInput" rows="1" placeholder="Escribí tu mensaje..."
+      <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Escribí tu mensaje..."
         oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,96)+'px'"
-        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
-      <button class="chat-send" onclick="sendMsg()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();sendMsg()}"></textarea>
+      <button class="chat-send" aria-label="Enviar mensaje" onclick="sendMsg()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
   </div>
 </div>
@@ -561,7 +648,7 @@ img{display:block}
 <!-- CHAT GRUPAL DE EVENTO -->
 <div id="eventChat" class="screen">
   <div class="chat-hd">
-    <button class="chat-back" onclick="go('plans')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="chat-back" aria-label="Volver" onclick="backScreen()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
     <img id="evChatImg" class="chat-av" src="" alt="">
     <div class="chat-hd-info">
       <div id="evChatName" class="chat-hd-nm">—</div>
@@ -571,10 +658,10 @@ img{display:block}
   <div id="evChatBox" class="chat-box"></div>
   <div class="chat-in-wrap">
     <div class="chat-in-row">
-      <textarea id="evChatInput" rows="1" placeholder="Escribí algo al grupo..."
+      <textarea id="evChatInput" rows="1" maxlength="1000" placeholder="Escribí algo al grupo..."
         oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,96)+'px'"
-        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();window.sendEventMsg()}"></textarea>
-      <button class="chat-send" onclick="window.sendEventMsg()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();window.sendEventMsg()}"></textarea>
+      <button class="chat-send" aria-label="Enviar mensaje" onclick="window.sendEventMsg()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
   </div>
 </div>
@@ -588,14 +675,14 @@ img{display:block}
   <div class="me-page">
     <!-- hero fijo arriba -->
     <div class="me-hero" id="meHero">
-      <div class="me-av-wrap" id="meAvWrap" onclick="window.showPhotoPanel()"><div class="me-av-circle" id="meAvCircle"><div class="me-av-init" id="meAvInit">?</div></div><div class="me-av-plus">+</div></div>
+      <div class="me-av-wrap" id="meAvWrap" aria-label="Cambiar foto" onclick="window.showPhotoPanel()"><div class="me-av-circle" id="meAvCircle"><div class="me-av-init" id="meAvInit">?</div></div><div class="me-av-plus">+</div></div>
       <div class="me-hero-info">
         <div class="me-nm" id="meNm">—</div>
         <div class="me-cit" id="meCit"></div>
         <div class="me-bio" id="meBio"></div>
         <div class="me-trust-badge">
           <svg viewBox="0 0 24 24" width="10" height="10" style="flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Verificado · Datos protegidos
+          <span id="verification"></span>
         </div>
       </div>
     </div>
@@ -626,6 +713,7 @@ img{display:block}
           <div class="me-row-ico"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
           <span class="me-row-txt">Editar perfil</span><span class="me-row-arr">›</span>
         </div>
+        <div class="me-row" onclick="showBlocks()"><div class="me-row-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></div><span class="me-row-txt">Personas bloqueadas</span><span class="me-row-arr">›</span></div>
         <div class="me-row" onclick="showSecurityPanel()">
           <div class="me-row-ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
           <span class="me-row-txt">Seguridad</span><span class="me-row-arr">›</span>
@@ -662,7 +750,7 @@ img{display:block}
     <span>Planes</span>
   </button>
   <div class="bn-cw">
-    <button class="bn-center" id="bn-profiles" onclick="go('profiles')">
+    <button class="bn-center" id="bn-profiles" aria-label="Perfiles" onclick="go('profiles')">
       <span style="font-size:.64rem;font-weight:700;line-height:1.2">Forty</span>
       <span style="font-size:.64rem;font-style:italic;line-height:1.2">Up</span>
     </button>
@@ -681,17 +769,17 @@ img{display:block}
 <div id="auth" class="auth-ov" onclick="if(event.target===this)closeAuth()">
   <div class="auth-sheet" style="position:relative">
     <div class="handle"></div>
-    <button class="auth-close" onclick="closeAuth()">✕</button>
+    <button class="auth-close" aria-label="Cerrar" onclick="closeAuth()">✕</button>
     <div class="auth-hd"><h2 id="authTitle">Crear mi perfil</h2><p id="authSub">Encontrá personas que comparten tu etapa</p></div>
     <div class="auth-tabs">
       <button id="tabReg" class="auth-tab active" onclick="setAuth('reg')">Registrate</button>
       <button id="tabLog" class="auth-tab" onclick="setAuth('log')">Ingresar</button>
     </div>
-    <div id="authError" class="auth-err"></div>
+    <div id="authError" role="alert" class="auth-err"></div>
     <div id="regFields">
       <div class="fg"><label>Nombre *</label><input id="rName" placeholder="Tu nombre" autocomplete="name"></div>
       <div class="fg"><label>Fecha de nacimiento *</label><input id="rBirth" type="date"></div>
-      <div class="fg"><label>Ciudad *</label><input id="rCity" placeholder="Ej: Berlín" autocomplete="address-level2" list="citySuggestions" onchange="fillCountryFromCity()" onblur="fillCountryFromCity()"></div>
+      <div class="fg"><label>Ciudad *</label><input id="rCity" placeholder="Ej. Buenos Aires" autocomplete="address-level2" list="citySuggestions" onchange="fillCountryFromCity()" onblur="fillCountryFromCity()"></div>
       <datalist id="citySuggestions"><option value="Buenos Aires"><option value="Córdoba"><option value="Madrid"><option value="Barcelona"><option value="Berlín"><option value="París"><option value="Roma"><option value="Londres"><option value="Miami"><option value="Nueva York"></datalist>
       <div class="fg"><label>País *</label><input id="rCountry" placeholder="Ej: Alemania" autocomplete="country-name"></div>
       <div class="fg"><label>Soy *</label><select id="rGender"><option value="">Elegí una opción</option><option value="hombre">Hombre</option><option value="mujer">Mujer</option><option value="otro">Otro / no binario</option></select></div>
@@ -702,7 +790,7 @@ img{display:block}
       <div class="fg"><label>Repetir contraseña *</label><input id="rPass2" type="password" autocomplete="new-password" placeholder="············"></div>
       <div class="fg"><label>¿Qué buscás?</label><select id="rIntent"><option>Conocer gente nueva</option><option>Hacer planes y salidas</option><option>Amistad</option><option>Algo romántico</option></select></div>
       <div class="fg"><label>Bio</label><textarea id="rBio" placeholder="Contá algo de vos..."></textarea></div>
-      <label class="terms-row"><input type="checkbox" id="termsCheck"><span>Acepto los <a onclick="event.stopPropagation();openTerms()">Términos y Condiciones</a> y la <a onclick="event.stopPropagation();openPrivacy()">Política de Privacidad</a> de FortyUp *</span></label>
+      <label class="terms-row"><input type="checkbox" id="termsCheck"><span>Acepto los <a onclick="event.preventDefault();event.stopPropagation();openTerms()">Términos y Condiciones</a> y la <a onclick="event.preventDefault();event.stopPropagation();openPrivacy()">Política de Privacidad</a> de FortyUp *</span></label>
       <button id="regBtn" class="auth-submit" onclick="doRegister()">Crear mi perfil</button>
     </div>
     <div id="logFields" style="display:none">
@@ -742,7 +830,7 @@ img{display:block}
     <div class="terms-title">Política de Privacidad</div>
     <div class="terms-body">
       <h4>1. Datos que utilizamos</h4><p>FortyUp puede tratar datos de registro y perfil como nombre, email, fecha de nacimiento, edad, ciudad, país, género, preferencias, bio y foto; además de ubicación aproximada, intereses, matches, favoritos, participación en planes y mensajes.</p>
-      <h4>2. Ubicación</h4><p>Si autorizás el GPS, usamos coordenadas para calcular cercanía y ordenar perfiles o planes. Los demás usuarios reciben una distancia aproximada o una ciudad; la interfaz no muestra tus coordenadas exactas.</p>
+      <h4>2. Ubicación</h4><p>Si autorizás el GPS, actualizamos tu ubicación con la app visible para ordenar perfiles y sugerir planes. La ficha compartida con otras cuentas incluye una ubicación aproximada redondeada a dos decimales o un centro de ciudad. La pantalla muestra distancias estimadas o la ciudad. Podés usar solo tu ciudad desde Ubicación.</p>
       <h4>3. Para qué usamos los datos</h4><ul><li>Crear y mantener tu cuenta.</li><li>Mostrar perfiles compatibles del país en el que estás o del país elegido mediante Modo Viaje.</li><li>Calcular distancias aproximadas.</li><li>Gestionar diamantes, matches, favoritos, chats y planes.</li><li>Prevenir abuso y brindar soporte.</li></ul>
       <h4>4. Proveedores tecnológicos</h4><p>FortyUp utiliza servicios de Firebase/Google para autenticación, base de datos y almacenamiento de imágenes. Esos proveedores pueden procesar datos técnicos necesarios para prestar el servicio.</p>
       <h4>5. Fotos y contenido</h4><p>Tu foto de perfil y los datos que elegís publicar pueden ser visibles para otros usuarios compatibles. No publiques información que no quieras compartir dentro de la comunidad.</p>
@@ -772,18 +860,21 @@ img{display:block}
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="connection" role="status" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
-<!-- ═══════════════════════════════════════════════════
-     SCRIPT ÚNICO — sin scripts extra, sin setInterval
-═══════════════════════════════════════════════════ -->
+<script>
+window.loadWatchdog=setTimeout(function(){
+  document.getElementById('loaderError').hidden=false;
+},12000);
+</script>
 <script type="module">
 'use strict';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
          signOut, onAuthStateChanged, sendPasswordResetEmail, sendEmailVerification }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getDatabase, ref, set, get, push, remove, onValue, off }
+import { getDatabase, ref, set, update, get, push, onValue }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 import { getStorage, ref as storageRef, uploadBytes, getDownloadURL }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js';
@@ -801,23 +892,20 @@ const auth=getAuth(app), db=getDatabase(app), storage=getStorage(app);
 
 const $   = id => document.getElementById(id);
 const esc = v  => String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
-const san = (v,n=300)=>String(v??'').replace(/<[^>]*>/g,'').trim().slice(0,n);
+const san = (v,n=300)=>String(v??'').trim().slice(0,n);
 const ls  = (k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const lss = (k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const sk  = v=>{try{return btoa(unescape(encodeURIComponent(String(v??'x')))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch{return String(v).replace(/[.#$[\]/]/g,'_')}};
 
 let _tt;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2700)}
-function showErr(msg){const e=$('authError');if(!e)return;e.style.color='';e.textContent=msg;e.classList.add('show')}
+function showErr(msg){const e=$('authError');if(!e)return;e.style.color='';e.textContent=msg;e.classList.add('show');e.scrollIntoView({block:'nearest'})}
 function clearErr(){const e=$('authError');if(e){e.textContent='';e.classList.remove('show')}}
 function setBtn(id,loading,lbl=''){const b=$(id);if(!b)return;b.disabled=loading;b.textContent=loading?'Cargando…':lbl}
 
-let currentUser=null,profileData=null,allUsersCache=[],remoteEventsCache=[],unsubUsers=null,chatUnsub=null;
-const usersRef=()=>ref(db,'users');
-const userRef=uid=>ref(db,'users/'+sk(uid));
-const chatRef=(a,b)=>ref(db,'chats/'+[sk(a),sk(b)].sort().join('_'));
-const idxRef=(uid,pid)=>ref(db,'chatIndex/'+sk(uid)+'/'+sk(pid));
 const DAILY=5;
+let session=0,registering=false,profileReady=false,peopleState='loading';
+const gps={watch:null,request:0,fix:null,pending:false,error:'',sync:'',revision:0};
+
 
 /* Ciudades para "Modo viaje" — nombre, país y coordenadas aproximadas */
 const CITIES=[
@@ -851,7 +939,7 @@ const CITIES=[
   {name:'Río de Janeiro',country:'Brasil',lat:-22.9068,lng:-43.1729},
 ];
 
-const DP=[]; // Producción: solo perfiles reales registrados en Firebase.
+
 const DE=[
   {id:'e1',title:'Jonas Brothers',when:'05 mayo 2026',desc:'Show internacional en Buenos Aires.',img:'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=900&auto=format&fit=crop',ico:'🎵',city:'Buenos Aires · Movistar Arena',category:'Recitales'},
   {id:'e2',title:'Ricardo Arjona',when:'Mayo 2026',desc:'Residencia en Movistar Arena.',img:'https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=900&auto=format&fit=crop',ico:'🎤',city:'Buenos Aires · Movistar Arena',category:'Recitales'},
@@ -863,33 +951,235 @@ const DE=[
   {id:'e8',title:'Tango y noche porteña',when:'Temporada 2026',desc:'Shows de tango y milongas.',img:'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=900&auto=format&fit=crop',ico:'💃',city:'Buenos Aires',category:'Tango'},
 ];
 
-const myUid=()=>currentUser?.uid??'';
-const myProfile=()=>profileData??{};
-const pName=p=>p?.name??p?.n??'Usuario';
-const pImg=p=>p?.img??p?.photo??'';
 
-function kmBetween(a,b){
-  if(!a||!b||a.lat==null||b.lat==null)return null;
-  const R=6371,dLat=(b.lat-a.lat)*Math.PI/180,dLng=(b.lng-a.lng)*Math.PI/180;
-  const x=Math.sin(dLat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)**2;
-  return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+/* Datos de sesión. Cada escucha y escritura pertenece a una sola cuenta. */
+let currentUser=null,profileData=null,allUsersCache=[],remoteEventsCache=[];
+let stops=[],state={},loading=new Set(),errors=new Set(),pending=new Set(),readyDay='';
+let drafts=new Map(),liveChat=null,matchHistory=null,dayTimer,slow=new Set();
+const myUid=()=>currentUser?.uid||'';
+const myProfile=()=>profileData||{};
+const pName=p=>san(p?.name||p?.n,80)||'Usuario';
+const pImg=p=>imageURL(p?.img||p?.photo);
+const userRef=uid=>ref(db,'users/'+sk(uid));
+const rootUpdate=patch=>update(ref(db),patch);
+const idOK=x=>typeof x==='string'&&x.length>0&&x.length<=160&&!/[.#$\[\]\/\x00-\x1f\x7f]/.test(x);
+const entries=v=>v&&typeof v==='object'?Object.entries(v):[];
+function imageURL(value){
+  if(typeof value!=='string')return '';
+  if(/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(value))return value;
+  try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}
 }
-function distLabel(p){
-  const myLoc=myProfile()?.location,km=kmBetween(myLoc,p?.location);
-  if(km==null)return p?.city??p?.c??'';
-  if(km<1)return 'Menos de 1 km';
-  if(km<10)return Math.round(km)+' km';
-  return (Math.round(km/5)*5)+' km';
+function setAvatar(id,url){
+  const e=$(id);
+  if(url){if(e.getAttribute('src')!==url)e.src=url}
+  else e.removeAttribute('src');
+}
+function photo(url,cls=''){
+  url=imageURL(url);
+  return url?`<img class="${cls}" src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="${cls} filler" aria-hidden="true">♙</span>`;
+}
+function todayKey(d=new Date()){
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function ageFromBirth(v){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');
+  if(!m)return 0;
+  const y=+m[1],month=+m[2],d=+m[3],date=new Date(y,month-1,d);
+  if(todayKey(date)!==v||y<1900)return 0;
+  const now=new Date();
+  return now.getFullYear()-y-Number((now.getMonth()+1)*100+now.getDate()<month*100+d);
+}
+// Proyección pública explícita. No incluir email, fecha de nacimiento ni ciudad real en Modo viaje.
+function publicCard(p){
+  const age=p.birth?ageFromBirth(p.birth):Number(p.age||p.a);
+  if(!idOK(p.uid)||!Number.isInteger(age)||age<40||!(p.name||p.n))return null;
+  const card={uid:p.uid,name:pName(p),age,city:san(p.city||p.c,80),country:san(p.country,80),
+    gender:san(p.gender,25),interestedIn:san(p.interestedIn||'todos',25),intent:san(p.intent,90),
+    bio:san(p.bio,300),img:pImg(p),tags:Array.isArray(p.tags)?p.tags.slice(0,8).map(v=>san(v,40)):[]};
+  if(p.travelMode?.active)card.travelMode={active:true,city:card.city,country:card.country};
+  const loc=p.location;
+  if(card.travelMode){
+    card.city=san(p.travelMode.city||card.city,80);card.country=san(p.travelMode.country||card.country,80);
+    card.travelMode={active:true,city:card.city,country:card.country};
+  }
+  if(card.travelMode){
+    const travel=catalogCity(card.city,card.country);
+    if(travel)card.location={lat:+travel.lat.toFixed(2),lng:+travel.lng.toFixed(2),source:'city'};
+  }else if(validPoint(loc)){
+    const city=catalogCity(card.city,card.country);
+    const isCity=loc.source==='city'||(!loc.source&&!p.realLocation&&loc.lat===city?.lat&&loc.lng===city?.lng);
+    card.location={source:isCity?'city':'gps',lat:+loc.lat.toFixed(2),lng:+loc.lng.toFixed(2)};
+  }
+  return card;
+}
+function writeProfile(uid,patch,create=false){
+  const key=sk(uid),fields={},record={...myProfile(),...patch};
+  const card=publicCard(record);
+  if(!card||record.uid!==uid)return Promise.reject(new Error('Perfil incompleto'));
+  if(create)fields['users/'+key]=record;
+  else for(const [k,v] of Object.entries(patch))fields['users/'+key+'/'+k]=v;
+  if(create)fields['publicProfiles/'+key]=card;
+  else{
+    // Una actualización del GPS no debe revertir una edición reciente de foto o nombre.
+    for(const k of Object.keys(patch)){
+      if(Object.hasOwn(card,k)||k==='location'||k==='travelMode')fields['publicProfiles/'+key+'/'+k]=card[k]??null;
+    }
+  }
+  return rootUpdate(fields);
+}
+function profileById(id){return excluded(id)?null:allUsersCache.find(p=>p.uid===id)||null}
+function visibilityReady(){return ['blocks','blockedBy'].every(k=>!loading.has(k)&&!errors.has(k))}
+function excluded(id){return !idOK(id)||!!(state.blocks?.[sk(id)]||state.blockedBy?.[sk(id)])}
+function busy(key){return pending.has(key)}
+async function perform(key,fn,message){
+  if(busy(key))return;
+  const token=session,pool=pending;
+  if(!navigator.onLine){toast('Sin conexión. Volvé a intentar cuando recuperes la señal.');return false}
+  pool.add(key);
+  const late=setTimeout(()=>{if(session===token){slow.add(key);notice()}},5000);
+  try{await fn(()=>session===token);return session===token}
+  catch(e){if(session===token)toast(message||'No se pudo guardar. Volvé a intentar.');return false}
+  finally{clearTimeout(late);pool.delete(key);if(session===token&&slow.delete(key))notice()}
+}
+function notice(){
+  const n=$('connection');
+  const text=!navigator.onLine?'Estás sin conexión. Los datos pueden estar desactualizados.':
+    errors.size?'No se pudo sincronizar '+[...errors].map(k=>({sent:'diamantes enviados',received:'diamantes recibidos',blocks:'bloqueos',blockedBy:'privacidad',events:'planes',favorites:'favoritos',attending:'asistencia',inbox:'mensajes',read:'lecturas',public:'tu ficha',people:'perfiles',slots:'cupo diario'})[k]||'tu cuenta').join(', ')+'.':slow.size?'Esperando confirmación de la conexión. Mantené abierta la app.':'';
+  n.hidden=!text;
+  n.innerHTML=text?esc(text)+(slow.size||!navigator.onLine?'':' <button onclick="location.reload()">Reintentar</button>'):'';
+}
+function observe(key,path,fn){
+  const token=session;
+  const failed=()=>{
+    if(session!==token)return;
+    loading.delete(key);errors.add(key);state[key]={};fn({},true);notice();
+  };
+  const off=onValue(ref(db,path),snap=>{
+    if(session!==token)return;
+    loading.delete(key);errors.delete(key);state[key]=snap.val()||{};fn(state[key],false);notice();
+  },failed);
+  stops.push(off);return off;
+}
+function refreshLists(){
+  if(!profileReady)return;
+  const id=document.querySelector('.screen.active')?.id;
+  if(id==='home')renderHome();
+  if(id==='profiles')renderProfilesGrid();
+  if(id==='plans')renderPlans();
+  if(id==='me')updateMeScreen();
+  if(id==='messages')renderMessages();
+  updateDiamondUI();updateMsgDot();
+  if(liveChat)checkChatAccess();
+  const top=topRoute();
+  if(top&&['favs','diamonds','blocks','person','event'].includes(top.type))redrawPanel();
+}
+function afterMidnight(){
+  clearTimeout(dayTimer);
+  if(!profileReady)return;
+  const now=new Date(),key=todayKey(now);
+  if(readyDay!==key){
+    readyDay=key;
+    if(state.stopDay)state.stopDay();
+    loading.add('slots');state.slots={};
+    state.stopDay=observe('slots','diamondSlots/'+sk(myUid())+'/'+key,()=>updateDiamondUI());
+    setDate();refreshLists();
+    const age=ageFromBirth(myProfile().birth);
+    if(age>=40&&age!==myProfile().age){
+      const token=session;
+      writeProfile(myUid(),{age}).then(()=>{if(token===session)profileData.age=age}).catch(()=>{if(token===session){errors.add('public');notice()}});
+    }
+  }
+  dayTimer=setTimeout(afterMidnight,Math.max(1000,new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+500));
+}
+function connectLists(){
+  const uid=myUid(),key=sk(uid);
+  loading=new Set(['people','events','sent','received','slots','favorites','attending','blocks','blockedBy','inbox','read']);
+  observe('people','publicProfiles',(cards,failed)=>{
+    peopleState=failed?'error':'ready';
+    allUsersCache=entries(cards).filter(([k,u])=>u?.uid!==uid&&idOK(u?.uid)&&k===sk(u.uid))
+      .map(([,u])=>publicCard(u)).filter(Boolean);
+    refreshLists();
+  });
+  observe('events','events',raw=>{
+    remoteEventsCache=entries(raw).filter(([k,p])=>idOK(p?.id)&&sk(p.id)===k&&typeof p.title==='string'&&typeof p.when==='string')
+      .map(([,p])=>({...p,img:imageURL(p.img),city:san(p.city,120)}));
+    refreshLists();
+  });
+  for(const [k,path] of Object.entries({blocks:'blocks',blockedBy:'blockedBy',favorites:'favorites',attending:'attending',read:'readAt',inbox:'chatIndex',sent:'diamondsSent',received:'diamondsReceived'})){
+    observe(k,path+'/'+(['attending','favorites'].includes(k)?uid:key),(_,failed)=>{
+      if((k==='attending'||k==='favorites')&&!failed)importLocal(k);
+      refreshLists();
+      if((k==='sent'||k==='received'||k==='blocks'||k==='blockedBy')&&!failed)detectMatches();
+    });
+  }
+  afterMidnight();
+}
+function importLocal(k){
+  const prefix=k==='favorites'?'fu_favs_':'fu_att_',uid=myUid(),key=prefix+uid;
+  const ids=ls(key,null);
+  if(!Array.isArray(ids)||!ids.length||busy(key))return;
+  const patch={};
+  for(const id of ids.filter(idOK))if(!state[k][sk(id)])patch[sk(id)]=id;
+  if(!Object.keys(patch).length){try{localStorage.removeItem(key)}catch{}return}
+  perform(key,async()=>{await update(ref(db,k+'/'+uid),patch);try{localStorage.removeItem(key)}catch{}},'Quedaron datos locales pendientes de sincronizar.');
+}
+
+
+function validPoint(p){
+  return Number.isFinite(p?.lat)&&Number.isFinite(p?.lng)&&Math.abs(p.lat)<=90&&Math.abs(p.lng)<=180;
+}
+function kmBetween(a,b){
+  if(!validPoint(a)||!validPoint(b))return null;
+  const rad=Math.PI/180;
+  const x=Math.sin((b.lat-a.lat)*rad/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin((b.lng-a.lng)*rad/2)**2;
+  return 12742*Math.asin(Math.sqrt(Math.min(1,x)));
 }
 function normText(v){return String(v??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function catalogCity(city,country){
+  const key=normText(String(city??'').split(',')[0]),nation=normText(country);
+  return CITIES.find(c=>normText(c.name)===key&&(!nation||normText(c.country)===nation));
+}
+function cityPoint(c){
+  return c?{lat:c.lat,lng:c.lng,source:'city',at:new Date().toISOString()}:null;
+}
+// Referencia local aproximada. No enviar coordenadas a servicios de geocodificación.
+function nearestCity(point){
+  let hit=null,best=25;
+  for(const c of CITIES){
+    const km=kmBetween(point,c);
+    if(km!==null&&km<best){best=km;hit=c}
+  }
+  return hit;
+}
 function countryOf(p){
   if(p?.travelMode?.active&&p.travelMode.country)return p.travelMode.country;
-  if(p?.country)return p.country;
-  const city=String(p?.city??p?.c??'').split(',')[0].trim();
-  const hit=CITIES.find(x=>normText(x.name)===normText(city));
-  return hit?.country??'';
+  return p?.country||catalogCity(p?.city??p?.c)?.country||'';
 }
-function effectiveCountry(){return myProfile()?.travelMode?.active?(myProfile().travelMode.country??countryOf(myProfile())):countryOf(myProfile())}
+function profileArea(p){
+  const travel=p?.travelMode?.active;
+  const city=(travel&&p.travelMode.city)||p?.city||p?.c||'',country=countryOf(p);
+  const base=catalogCity(city,country),point=p?.location;
+  if(travel)return {city,country,point:base||(validPoint(point)?point:null),type:'travel'};
+  // Versiones anteriores guardaban el centro de la ciudad como si fuera un GPS.
+  const cityOnly=point?.source==='city'||!validPoint(point)||
+    (!point.source&&base&&base.lat===point.lat&&base.lng===point.lng&&!p?.realLocation);
+  if(cityOnly)return {city,country,point:base||null,type:'city'};
+  const zone=nearestCity(point);
+  return {city:zone?.name||'',country:zone?.country||country,point,type:'gps'};
+}
+function searchOrigin(){
+  const p=myProfile();
+  if(p.travelMode?.active)return profileArea(p);
+  // Al abrir, no presentar una posición guardada en otra sesión como actual.
+  return profileArea({...p,location:gps.fix});
+}
+function distLabel(p){
+  const here=searchOrigin(),there=profileArea(p),km=kmBetween(here.point,there.point);
+  if(there.type==='travel')return 'Viaje · '+there.city;
+  if(km==null||there.type==='city'||here.type==='city')return p.city||p.c||there.city||'Sin distancia';
+  if(km<1)return 'Aprox. 1 km o menos';
+  return 'Aprox. '+(km<10?Math.round(km):Math.round(km/5)*5)+' km';
+}
 function preferenceAllows(viewer,target){
   const want=viewer?.interestedIn??'todos',tg=target?.gender??'';
   const targetWant=target?.interestedIn??'todos',vg=viewer?.gender??'';
@@ -898,130 +1188,139 @@ function preferenceAllows(viewer,target){
   return a&&b;
 }
 function allProfiles(){
-  const me=myProfile(),country=normText(effectiveCountry());
-  let arr=allUsersCache.filter(u=>u.uid!==myUid());
-  if(country)arr=arr.filter(u=>normText(countryOf(u))===country);
-  arr=arr.filter(u=>preferenceAllows(me,u));
-  const myLoc=me?.location;
-  if(myLoc)arr.sort((a,b)=>{const da=kmBetween(myLoc,a.location),db=kmBetween(myLoc,b.location);if(da==null&&db==null)return 0;if(da==null)return 1;if(db==null)return -1;return da-db});
-  return arr.map(u=>({...u,id:u.uid??u.id}));
-}
-function profileById(id){return allProfiles().find(p=>p.id===id||p.uid===id)??allUsersCache.find(u=>u.uid===id)??null}
-/* Best-effort: interpreta el campo "when" (texto libre en español) para saber
-   si un plan ya pasó. Si no hay mes/fecha específica ("Temporada 2026",
-   "Disponible 2026") lo tratamos como vigente y no lo ocultamos. */
-const MESES={enero:0,febrero:1,marzo:2,abril:3,mayo:4,junio:5,julio:6,agosto:7,septiembre:8,setiembre:8,octubre:9,noviembre:10,diciembre:11};
-function planEndDate(p){
-  const w=(p.when??'').toLowerCase();
-  const yearM=w.match(/\b(20\d{2})\b/);if(!yearM)return null;
-  const year=parseInt(yearM[1],10);
-  let month=null;
-  for(const name in MESES){if(w.includes(name)){month=MESES[name];break}}
-  if(month==null)return null; // sin mes claro -> se considera vigente
-  const dayNums=[...w.matchAll(/\b(\d{1,2})\b/g)].map(m=>parseInt(m[1],10)).filter(n=>n>=1&&n<=31);
-  const day=dayNums.length?Math.max(...dayNums):new Date(year,month+1,0).getDate(); // sin día -> fin de mes
-  return new Date(year,month,day,23,59,59);
-}
-function isPastPlan(p){
-  const end=planEndDate(p);
-  if(!end)return false;
-  return end.getTime()<Date.now();
-}
-function allPlans(){
-  const map=new Map();
-  DE.forEach(p=>map.set(p.id,p));
-  remoteEventsCache.forEach(p=>{if(p?.id)map.set(p.id,p)});
-  return [...map.values()].filter(p=>!isPastPlan(p));
+  if(!profileReady||!visibilityReady())return [];
+  const me=myProfile(),origin=searchOrigin(),country=normText(origin.country);
+  // Calcular la distancia una sola vez por perfil. Sin posición, se conserva al final.
+  return allUsersCache.filter(u=>!excluded(u.uid)&&u.uid!==myUid()&&preferenceAllows(me,u))
+    .map(u=>({u,area:profileArea(u)}))
+    .filter(({area})=>!country||normText(area.country)===country)
+    .map(({u,area})=>({u,km:kmBetween(origin.point,area.point)}))
+    .sort((a,b)=>(a.km??Infinity)-(b.km??Infinity))
+    .map(({u})=>({...u,id:u.uid??u.id}));
 }
 
-/* Diamonds */
-function getDiamonds(){const d=ls('fu_diamonds_'+myUid(),{});return{sent:Array.isArray(d.sent)?d.sent:[],received:Array.isArray(d.received)?d.received:[],matches:Array.isArray(d.matches)?d.matches:[]}}
-function saveDiamonds(r){lss('fu_diamonds_'+myUid(),r);updateDiamondUI()}
-function todayKey(d=new Date()){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function sentToday(){const t=todayKey();return getDiamonds().sent.filter(x=>{const d=new Date(x.at);return !isNaN(d)&&todayKey(d)===t})}
-function remainingDiamonds(){return Math.max(0,DAILY-sentToday().length)}
-function sentTo(pid){return sentToday().some(x=>x.to===pid)}
-function hasMatch(pid){return getDiamonds().matches.includes(pid)}
-
-function updateDiamondUI(){
-  const r=getDiamonds(),left=remainingDiamonds();
-  ['diamAvail','diamAvail2'].forEach(id=>{const e=$(id);if(e)e.textContent=left});
-  const ds=$('diamSent');if(ds)ds.textContent=r.sent.length;
-  const dr=$('diamReceived');if(dr)dr.textContent=r.received.length;
-  const dm=$('diamMatches');if(dm)dm.textContent=r.matches.length;
-  document.querySelectorAll('[data-diamond-btn]').forEach(btn=>{
-    const pid=btn.dataset.pid,sent=sentTo(pid);
-    btn.classList.toggle('sent',sent);
-    btn.textContent=sent?'✓ Enviado':(left>0?'💎 Diamante':'Sin 💎');
+/* La pila guarda la procedencia de cada vista. El historial del navegador sólo lleva índices. */
+const pages=['landing','home','profiles','plans','messages','me','chat','eventChat'];
+let routeList=[],pos=-1,historyId='',historyEnabled=true,returning=false;
+const topRoute=()=>routeList[pos];
+function setDate(){$('homeDate').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}
+function recordRoute(replace){
+  try{history[replace?'replaceState':'pushState']({fu:historyId,pos},'')}
+  catch{historyEnabled=false}
+}
+function resetNavigation(page){
+  historyId=Date.now()+'-'+session;
+  pos=0;returning=false;routeList=[{type:page}];recordRoute(true);draw();
+}
+function scrollNode(r){
+  if(!r)return null;
+  if(r.type==='me')return document.querySelector('#me .me-scroll');
+  if(pages.includes(r.type))return $(r.type);
+  if(r.type==='auth')return document.querySelector('.auth-sheet');
+  if(['terms','privacy'].includes(r.type))return document.querySelector('#'+r.type+'Modal .terms-sheet');
+  return document.querySelector('.panel-sheet');
+}
+function rememberScroll(){if(topRoute())topRoute().y=scrollNode(topRoute())?.scrollTop||0}
+function visit(type,id,replace=false){
+  if(returning)return;
+  if(!profileReady&&!['landing','auth','privacy','terms'].includes(type))return;
+  if(type==='auth'&&currentUser&&!profileReady&&!completing)return toast('Primero cerrá la sesión actual.');
+  if(topRoute()?.type===type&&topRoute().id===id)return;
+  rememberScroll();
+  if(!replace)pos++;
+  routeList.length=pos;routeList.push({type,id});
+  recordRoute(replace);draw();
+}
+function backScreen(){
+  if(returning||pos<1)return;
+  if(topRoute()?.finish)return doLogout();
+  if(registering){toast('Estamos guardando tu perfil.');return}
+  if(historyEnabled&&history.state?.fu===historyId){
+    returning=true;history.back();
+    setTimeout(()=>{if(returning){returning=false;pos--;recordRoute(true);draw()}},700);
+  }else{rememberScroll();pos--;draw()}
+}
+window.addEventListener('popstate',event=>{
+  returning=false;
+  const entry=event.state;
+  if(entry?.fu!==historyId||!routeList[entry.pos]){
+    if(pos>0){pos=0;recordRoute(true);draw()}
+    return;
+  }
+  if(registering||(completing&&entry.pos===0)){recordRoute(false);return}
+  rememberScroll();pos=entry.pos;draw();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&pos>0){e.preventDefault();backScreen()}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')&&!e.repeat){e.preventDefault();e.target.click()}
+});
+function draw(){
+  const route=topRoute();
+  if(!route)return;
+  const base=routeList.slice(0,pos+1).reverse().find(v=>pages.includes(v.type));
+  const id=base.type;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+  $('bottomNav').classList.toggle('hidden',['landing','chat','eventChat'].includes(id));
+  document.querySelectorAll('#bottomNav button').forEach(b=>{
+    const here=b.id==='bn-'+id;
+    b.classList.toggle('active',here);if(here)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-}
-
-async function sendDiamond(pid){
-  if(!myUid())return openAuth('log');
-  const p=profileById(pid);if(!p)return toast('No encontré el perfil');
-  if(sentTo(pid))return toast('Ya le enviaste diamante a '+pName(p));
-  if(remainingDiamonds()<=0)return toast('Sin diamantes disponibles. Volvé mañana 💎');
-  const r=getDiamonds(),at=new Date().toISOString();
-  if(!r.sent.some(x=>x.to===pid))r.sent.push({to:pid,name:pName(p),at});
-  if(!r.received.some(x=>x.from===pid))r.received.push({from:pid,name:pName(p),at});
-  if(!r.matches.includes(pid))r.matches.push(pid);
-  saveDiamonds(r);
-  try{
-    await set(ref(db,'diamondsSent/'+sk(myUid())+'/'+sk(pid)),{to:pid,name:pName(p),at,from:myUid()});
-    await set(ref(db,'diamondsReceived/'+sk(pid)+'/'+sk(myUid())),{from:myUid(),name:pName(myProfile()),at,to:pid});
-  }catch{}
-  toast('Diamante enviado a '+pName(p)+' 💎');
-  setTimeout(()=>showMatch(p,pid),300);
-}
-
-function showMatch(p,pid){
-  $('matchText').innerHTML=`Vos y <strong style="color:var(--gr2)">${esc(pName(p))}</strong> tienen match. ¡Ya pueden chatear!`;
-  $('matchChatBtn').onclick=()=>{closeMatch();startChat(p,pid)};
-  $('matchPopup').classList.add('show');
-}
-window.closeMatch=()=>$('matchPopup').classList.remove('show');
-
-/* ── Navegación ── */
-window.go=function(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  $(id)?.classList.add('active');
-  $('bottomNav')?.classList.toggle('hidden',id==='landing'||id==='chat'||id==='eventChat');
-  document.querySelectorAll('.bn').forEach(b=>b.classList.remove('active'));
-  $('bn-'+id)?.classList.add('active');
+  if(liveChat&&(liveChat.kind!==id||liveChat.id!==base.id))leaveChat();
+  for(const m of ['profilePanel','termsModal','privacyModal','auth'])$(m).classList.remove('open');
+  $('matchPopup').classList.remove('show');
+  const dialog=!pages.includes(route.type);
+  $(id).inert=dialog;$('bottomNav').inert=dialog;
   if(id==='home'){renderHome();setDate()}
   if(id==='plans')renderPlans();
-  if(id==='profiles')initSwipe();
+  if(id==='profiles')renderProfilesGrid();
   if(id==='messages')renderMessages();
   if(id==='me')updateMeScreen();
-  updateHeader();updateDiamondUI();
-};
+  if(id==='chat'||id==='eventChat')mountChat(id,base.id);
+  if(route.type==='terms'||route.type==='privacy')$(route.type+'Modal').classList.add('open');
+  else if(route.type==='auth'){
+    setAuth(route.id);$('auth').classList.add('open');
+    if(route.finish)prepareCompletion();
+  }else if(route.type==='match')renderMatch(route.id);
+  else if(dialog)redrawPanel();
+  if(!dialog)$('panelContent').replaceChildren();
+  if(profileReady){updateHeader();updateDiamondUI()}
+  const scroll=scrollNode(route);if(scroll)scroll.scrollTop=route.y||0;
+  const focus=document.querySelector('.open .sheet-back,.match-ov.show button,.open .auth-close');
+  if(focus)focus.focus({preventScroll:true});
+}
+function redrawPanel(){
+  const {type,id}=topRoute();
+  const panels={location:locationPanel,edit:editPanel,security:securityPanel,photo:photoPanel,person:personPanel,
+    favs:()=>personList('favorites'),diamonds:personList,blocks:()=>personList('blocks'),event:eventPanel,create:createPanel};
+  if(!Object.hasOwn(panels,type))return;
+  const y=document.querySelector('.panel-sheet').scrollTop;
+  panels[type](id);$('profilePanel').classList.add('open');
+  document.querySelector('.panel-sheet').scrollTop=y;
+}
+function closePanel(){if($('profilePanel').classList.contains('open'))backScreen()}
+function go(id){if(pages.includes(id)&&!['chat','eventChat','landing'].includes(id)&&profileReady)visit(id)}
+function openAuth(mode='reg'){visit('auth',mode)}
+function setAuth(mode){
+  clearErr();if(topRoute()?.type==='auth')topRoute().id=mode;
+  const reg=mode==='reg';
+  $('tabReg').classList.toggle('active',reg);$('tabLog').classList.toggle('active',!reg);
+  $('regFields').style.display=reg?'block':'none';$('logFields').style.display=reg?'none':'block';
+  $('authTitle').textContent=reg?'Crear mi perfil':'Bienvenido de nuevo';
+  $('authSub').textContent=reg?'Encontrá personas que comparten tu etapa':'Ingresá con tu cuenta';
+  document.querySelector('.auth-sheet').scrollTop=0;
+}
+function closeAuth(){
+  if(topRoute()?.finish)return doLogout();
+  if(registering)return;
+  clearErr();backScreen();
+}
+Object.assign(window,{go,backScreen,closePanel,openAuth,setAuth,closeAuth,toast,
+  openTerms:()=>visit('terms'),openPrivacy:()=>visit('privacy'),closeTerms:backScreen,closePrivacy:backScreen,closeMatch:backScreen,
+  showDiamondList:k=>visit('diamonds',k),showFavs:()=>visit('favs'),showBlocks:()=>visit('blocks'),showLocationPanel:()=>visit('location'),
+  showEditPanel:()=>visit('edit'),showPhotoPanel:()=>visit('photo'),showSecurityPanel:()=>visit('security'),openCreateEvent:()=>visit('create'),
+  _openProfile:id=>visit('person',id),_openEvent:id=>visit('event',id),goToPlans:()=>go('plans'),renderMePlansCard,updateGPS});
 
-/* FIX: "Mis planes" en el menú ahora navega sin re-renderizar el perfil */
-window.goToPlans=function(){go('plans')};
 
-function setDate(){const e=$('homeDate');if(!e)return;e.textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}
-
-/* Terms */
-window.openTerms=()=>$('termsModal').classList.add('open');
-window.closeTerms=()=>$('termsModal').classList.remove('open');
-window.openPrivacy=()=>$('privacyModal').classList.add('open');
-window.closePrivacy=()=>$('privacyModal').classList.remove('open');
-
-/* Auth */
-window.setAuth=function(mode){
-  clearErr();
-  $('tabReg').classList.toggle('active',mode==='reg');
-  $('tabLog').classList.toggle('active',mode==='log');
-  $('regFields').style.display=mode==='reg'?'block':'none';
-  $('logFields').style.display=mode==='log'?'block':'none';
-  $('authTitle').textContent=mode==='reg'?'Crear mi perfil':'Bienvenido de nuevo';
-  $('authSub').textContent=mode==='reg'?'Encontrá personas que comparten tu etapa':'Ingresá con tu cuenta';
-};
-window.openAuth=(mode='reg')=>{setAuth(mode);$('auth').classList.add('open')};
-window.closeAuth=()=>{$('auth').classList.remove('open');clearErr()};
-
-function ageFromBirth(b){if(!b)return 0;const d=new Date(b);if(isNaN(d))return 0;const n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a}
-function readFile(f){return new Promise(res=>{if(!f)return res('');const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>res('');r.readAsDataURL(f)})}
 function compressImage(file,max=1080,quality=.82){
   return new Promise((resolve,reject)=>{
     if(!file)return resolve(null);
@@ -1029,10 +1328,12 @@ function compressImage(file,max=1080,quality=.82){
     if(file.size>12*1024*1024)return reject(new Error('La foto es demasiado grande'));
     const img=new Image(),url=URL.createObjectURL(file);
     img.onload=()=>{
+      try{
       const scale=Math.min(1,max/Math.max(img.width,img.height));
       const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);
       c.toBlob(blob=>{URL.revokeObjectURL(url);blob?resolve(blob):reject(new Error('No pude procesar la foto'))},'image/jpeg',quality);
+      }catch(e){URL.revokeObjectURL(url);reject(new Error("No pudimos procesar esa imagen"))}
     };
     img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Imagen inválida'))};img.src=url;
   });
@@ -1043,305 +1344,216 @@ window.previewRegistrationPhoto=async function(file){
   if(!file){pv.style.display='none';pv.removeAttribute('src');return}
   try{const blob=await compressImage(file,500,.78);pv.src=await blobToDataURL(blob);pv.style.display='block'}catch(e){pv.style.display='none';showErr(e.message)}
 };
+
+/* Registro / ingreso. La creación en Auth puede terminar antes que la escritura de la ficha. */
+let completing=false;
 window.fillCountryFromCity=function(){
-  const city=$('rCity')?.value??'',hit=CITIES.find(c=>normText(c.name)===normText(city));
-  if(hit&&$('rCountry')&&!$('rCountry').value.trim())$('rCountry').value=hit.country;
+  const field=$('rCountry'),city=catalogCity($('rCity').value);
+  if(city&&(!field.value.trim()||field.value===field.dataset.auto)){field.value=city.country;field.dataset.auto=field.value}
 };
-async function uploadProfilePhoto(uid,file){
-  if(!file)return '';
-  const blob=await compressImage(file);
-  const r=storageRef(storage,`profilePhotos/${uid}/avatar.jpg`);
-  await uploadBytes(r,blob,{contentType:'image/jpeg',cacheControl:'public,max-age=3600'});
-  return await getDownloadURL(r);
+async function optimizedPhoto(file,uid,prepared){
+  const small=prepared||await compressImage(file,600,.77);
+  if(!navigator.onLine)throw new Error('Sin conexión');
+  try{
+    const photoRef=storageRef(storage,'profilePhotos/'+uid+'/avatar.jpg');
+    await uploadBytes(photoRef,small,{contentType:'image/jpeg',cacheControl:'no-cache'});
+    return await getDownloadURL(photoRef);
+  }catch{return blobToDataURL(small)}
 }
-
+function clearForm(){
+  document.querySelectorAll('#auth input,#auth textarea').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value=''});
+  for(const id of ['rGender','rInterested','rIntent'])$(id).selectedIndex=0;
+  $('rPhotoPreview').removeAttribute('src');$('rPhotoPreview').style.display='none';
+  clearErr();completing=false;delete $('rCountry').dataset.auto;
+  for(const e of document.querySelectorAll('.auth-tabs,#rEmail,#rPass,#rPass2'))(e.closest('.fg')||e).hidden=false;
+  setBtn('loginBtn',false,'Ingresar');setBtn('regBtn',false,'Crear mi perfil');
+}
+function prepareCompletion(){
+  completing=true;
+  $('authTitle').textContent='Completar mi perfil';
+  $('authSub').textContent='Tu cuenta ya existe. Completá la ficha para ingresar.';
+  $('rEmail').value=currentUser.email||'';
+  for(const e of document.querySelectorAll('.auth-tabs,#rEmail,#rPass,#rPass2'))(e.closest('.fg')||e).hidden=true;
+  setBtn('regBtn',false,'Guardar mi perfil');
+}
+function finishProfile(){
+  completing=true;resetNavigation('landing');visit('auth','reg');topRoute().finish=true;prepareCompletion();
+}
+function authError(e){
+  const msgs={'auth/invalid-email':'Email inválido.','auth/user-not-found':'Email o contraseña incorrectos.','auth/wrong-password':'Email o contraseña incorrectos.',
+    'auth/email-already-in-use':'Ese email ya está registrado. Iniciá sesión.','auth/weak-password':'Probá con una contraseña más segura.',
+    'auth/invalid-credential':'Email o contraseña incorrectos.','auth/too-many-requests':'Demasiados intentos. Esperá unos minutos.',
+    'auth/network-request-failed':'Revisá tu conexión e intentá de nuevo.'};
+  return msgs[e.code]||'No pudimos completar la operación. Volvé a intentar.';
+}
 window.doRegister=async function(){
+  if(registering||busy('login'))return;
   clearErr();
-  const name=san($('rName')?.value,80),birth=$('rBirth')?.value,city=san($('rCity')?.value,80),country=san($('rCountry')?.value,80);
-  const gender=$('rGender')?.value??'',interestedIn=$('rInterested')?.value??'';
-  const email=$('rEmail')?.value.trim().toLowerCase(),pass=$('rPass')?.value,pass2=$('rPass2')?.value;
-  const photoFile=$('rPhoto')?.files?.[0];
-  if(!name||!birth||!city||!country||!gender||!interestedIn||!email||!pass||!photoFile)return showErr('Completá todos los campos obligatorios (*)');
-  if(pass!==pass2)return showErr('Las contraseñas no coinciden');
-  if(pass.length<8)return showErr('Usá una contraseña de al menos 8 caracteres');
-  if(ageFromBirth(birth)<40)return showErr('FortyUp es para mayores de 40 años 🙌');
-  if(!$('termsCheck')?.checked)return showErr('Debés aceptar los Términos y la Política de Privacidad');
-  setBtn('regBtn',true);
+  const name=san($('rName').value,80),birth=$('rBirth').value,city=san($('rCity').value,80),country=san($('rCountry').value,80);
+  const gender=$('rGender').value,interestedIn=$('rInterested').value,email=$('rEmail').value.trim().toLowerCase();
+  const pass=$('rPass').value,file=$('rPhoto').files[0];
+  if(!name||!birth||!city||!country||!gender||!interestedIn||!file||(!completing&&(!email||!pass)))return showErr('Completá todos los campos obligatorios.');
+  if(ageFromBirth(birth)<40)return showErr('Necesitás tener al menos 40 años cumplidos.');
+  if(!completing&&pass!==$('rPass2').value)return showErr('Las contraseñas no coinciden.');
+  if(!completing&&pass.length<8)return showErr('Usá una contraseña de al menos 8 caracteres.');
+  if(!$('termsCheck').checked)return showErr('Aceptá los términos y la política de privacidad.');
+  if(!navigator.onLine)return showErr('Sin conexión. Volvé a intentar.');
+  registering=true;setBtn('regBtn',true);
+  for(const b of document.querySelectorAll('.auth-tab,.auth-close'))b.disabled=true;
   try{
-    const cred=await createUserWithEmailAndPassword(auth,email,pass);
-    let photo='';
-    try{photo=await uploadProfilePhoto(cred.user.uid,photoFile)}catch(e){console.warn('Storage no disponible, uso foto optimizada en perfil:',e);const blob=await compressImage(photoFile,560,.72);photo=await blobToDataURL(blob)}
-    const cityHit=CITIES.find(c=>normText(c.name)===normText(city));
-    const location=cityHit&&normText(cityHit.country)===normText(country)?{lat:cityHit.lat,lng:cityHit.lng,at:new Date().toISOString()}:undefined;
-    const profile={uid:cred.user.uid,id:cred.user.uid,email,name,n:name,birth,age:ageFromBirth(birth),city,c:city,country,gender,interestedIn,img:photo,photo,bio:san($('rBio')?.value,300),intent:$('rIntent')?.value,createdAt:new Date().toISOString(),...(location?{location}:{})};
-    lss('fu_profile_'+cred.user.uid,profile);profileData=profile;
-    await set(userRef(cred.user.uid),profile);
-    try{await sendEmailVerification(cred.user)}catch{}
-    toast('Perfil creado ✓ Revisá tu email para verificar la cuenta');
+    let blob;
+    try{blob=await compressImage(file,600,.77)}catch(e){return showErr(e.message)}
+    const u=completing?currentUser:(await createUserWithEmailAndPassword(auth,email,pass)).user;
+    currentUser=u;
+    const photo=await optimizedPhoto(file,u.uid,blob);
+    if(myUid()!==u.uid)return;
+    const location=cityPoint(catalogCity(city,country));
+    const p={uid:u.uid,id:u.uid,email:u.email||email,name,n:name,birth,age:ageFromBirth(birth),city,c:city,country,gender,interestedIn,img:photo,bio:san($('rBio').value,300),intent:$('rIntent').value,createdAt:new Date().toISOString(),...(location?{location}:{})};
+    await writeProfile(u.uid,p,true);
+    if(myUid()!==u.uid)return;
+    registering=false;startSession(u,p);
+    if(!u.emailVerified)try{await sendEmailVerification(u);if(myUid()===u.uid)toast('Perfil guardado. Revisá tu email para verificar la cuenta.')}
+    catch{if(myUid()===u.uid)toast('Perfil guardado. Reintentá la verificación desde Seguridad.')}
   }catch(e){
-    setBtn('regBtn',false,'Crear mi perfil');
-    const msgs={'auth/email-already-in-use':'Ese email ya está registrado. Iniciá sesión.','auth/invalid-email':'Email inválido','auth/weak-password':'La contraseña es demasiado débil'};
-    showErr(msgs[e.code]??e.message??'No pude crear la cuenta');
+    if(currentUser&&!profileReady){topRoute().finish=true;prepareCompletion();showErr('Tu cuenta está creada. No se guardó la ficha. Revisá la conexión o los permisos y reintentá sin volver a registrarte.')}
+    else showErr(authError(e));
+  }finally{
+    registering=false;setBtn('regBtn',false,completing?'Guardar mi perfil':'Crear mi perfil');
+    for(const b of document.querySelectorAll('.auth-tab,.auth-close'))b.disabled=false;
   }
 };
-
 window.doLogin=async function(){
-  clearErr();
-  const email=$('lEmail')?.value.trim().toLowerCase(),pass=$('lPass')?.value;
-  if(!email)return showErr('Ingresá tu email');if(!pass)return showErr('Ingresá tu contraseña');
-  setBtn('loginBtn',true);
+  if(registering||busy('login'))return;
+  clearErr();const email=$('lEmail').value.trim().toLowerCase(),pass=$('lPass').value;
+  if(!email||!pass)return showErr('Ingresá tu email y contraseña.');
+  setBtn('loginBtn',true);pending.add('login');
   try{await signInWithEmailAndPassword(auth,email,pass)}
-  catch(e){
-    setBtn('loginBtn',false,'Ingresar');
-    const msgs={'auth/user-not-found':'Ese email no está registrado','auth/wrong-password':'Contraseña incorrecta','auth/invalid-credential':'Email o contraseña incorrectos','auth/too-many-requests':'Demasiados intentos. Esperá unos minutos.','auth/invalid-email':'Email inválido'};
-    showErr(msgs[e.code]??'Error: '+e.message);
-  }
+  catch(e){showErr(authError(e))}
+  finally{pending.delete('login');setBtn('loginBtn',false,'Ingresar')}
 };
-
 window.doForgot=async function(){
-  clearErr();
-  const email=$('lEmail')?.value.trim().toLowerCase();
-  if(!email)return showErr('Primero ingresá tu email arriba');
-  try{
-    await sendPasswordResetEmail(auth,email);
-    const e=$('authError');if(e){e.style.color='var(--gr2)';e.textContent='✓ Te enviamos un email para restablecer tu contraseña';e.classList.add('show')}
-  }catch(e){showErr({'auth/user-not-found':'Ese email no está registrado','auth/invalid-email':'Email inválido'}[e.code]??'Error al enviar el email')}
+  const email=$('lEmail').value.trim();
+  if(!email)return showErr('Ingresá tu email primero.');
+  try{await sendPasswordResetEmail(auth,email);showErr('Si el email está registrado, recibirás instrucciones.');$('authError').style.color='var(--gr2)'}
+  catch(e){showErr(authError(e))}
 };
-
-window.doLogout=async function(){
-  if(!confirm('¿Cerrar sesión?'))return;
-  if(unsubUsers){try{unsubUsers()}catch{};unsubUsers=null}
-  if(chatUnsub){try{chatUnsub()}catch{};chatUnsub=null}
-  try{await signOut(auth)}catch{}
-};
-
-/* Auth state */
-onAuthStateChanged(auth,async user=>{
-  currentUser=user;
-  const loader=$('appLoader');
-  if(loader){loader.classList.add('out');setTimeout(()=>loader.style.display='none',500)}
-  if(!user){
-    profileData=null;allUsersCache=[];remoteEventsCache=[];
-    if(unsubUsers){try{unsubUsers()}catch{};unsubUsers=null}
-    go('landing');return;
-  }
-  const cached=ls('fu_profile_'+user.uid,null);
-  profileData=cached?.uid===user.uid?cached:{uid:user.uid,id:user.uid,email:user.email,name:user.email.split('@')[0]};
-  closeAuth();setBtn('regBtn',false,'Crear mi perfil');setBtn('loginBtn',false,'Ingresar');
-  $('bottomNav')?.classList.remove('hidden');
-  go('home');
+async function doLogout(){
+  if(registering||!confirm('¿Cerrar sesión?'))return;
+  try{await signOut(auth)}catch{toast('No se pudo cerrar la sesión. Volvé a intentar.')}
+}
+window.doLogout=doLogout;
+function resetSession(user){
+  session++;stopGPS();gps.fix=null;gps.error='';gps.sync='';gps.revision++;
+  leaveChat();drafts.clear();clearTimeout(dayTimer);clearTimeout(_tt);
+  for(const off of stops)off();
+  stops=[];pending=new Set();slow=new Set();errors=new Set();loading=new Set();state={};matchHistory=null;readyDay='';
+  currentUser=user;profileData=null;profileReady=false;peopleState='loading';allUsersCache=[];remoteEventsCache=[];
+  for(const id of ['homeProfiles','homePlans','profilesGrid','myPlansList','plansList','mePlansCard','meAvCircle','msgList','chatBox','evChatBox','panelContent','chatName','evChatName','helloName','meNm','meBio','meCit','matchText','toast'])$(id).replaceChildren();
+  for(const id of ['chatAvatar','evChatImg','topAvatar'])setAvatar(id,'');
+  $('msgDot').classList.remove('show');$('toast').classList.remove('show');$('connection').hidden=true;
+  $('chatInput').value=$('evChatInput').value='';$('matchChatBtn').onclick=null;
+  for(const e of document.querySelectorAll('.screen,.me-scroll'))e.scrollTop=0;
+  clearForm();
+}
+function startSession(user,profile){
+  resetSession(user);
+  profileData=profile;profileReady=true;
+  try{localStorage.removeItem('fu_profile_'+user.uid);localStorage.removeItem('fu_diamonds_'+user.uid)}catch{}
+  connectLists();resetNavigation('home');resumeGPS();
+}
+async function loadSession(user){
+  if(registering){currentUser=user;return}
+  resetSession(user);resetNavigation('landing');
+  if(!user)return;
+  const token=session;
+  const n=$('connection');n.textContent='Cargando tu perfil…';n.hidden=false;
   try{
     const snap=await get(userRef(user.uid));
-    if(snap.exists()){
-      const remote=snap.val();
-      if(remote.name&&remote.name!==remote.email?.split('@')[0]){
-        profileData={...(cached??{}),...remote};
-        lss('fu_profile_'+user.uid,profileData);
-        updateHeader();
-        if(document.querySelector('.screen.active')?.id==='me')updateMeScreen();
-      }
-    }else if(cached){try{await set(userRef(user.uid),cached)}catch{}}
-  }catch{}
-  if(unsubUsers){try{unsubUsers()}catch{}}
-  unsubUsers=(()=>{
-    const cb=snap=>{
-      allUsersCache=snap.exists()?Object.values(snap.val()??{}).filter(u=>u?.uid!==user.uid):[];
-      const a=document.querySelector('.screen.active');
-      if(a?.id==='home')renderHome();if(a?.id==='profiles')initSwipe();
-    };
-    onValue(usersRef(),cb);return()=>off(usersRef(),'value',cb);
-  })();
-  onValue(ref(db,'events'),snap=>{
-    remoteEventsCache=snap.exists()?Object.values(snap.val()??{}).filter(Boolean):[];
-    const a=document.querySelector('.screen.active');
-    if(a?.id==='plans')renderPlans();if(a?.id==='home')renderPlansMini();
-  });
-  /* Refresca la ubicación real en cada login (en silencio). Si el usuario
-     tiene Modo Viaje activo, no pisa la ubicación simulada — solo guarda
-     la posición real de fondo para cuando la desactive. */
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(async pos=>{
-      const realLocation={lat:pos.coords.latitude,lng:pos.coords.longitude,at:new Date().toISOString()};
-      const travelOn=profileData?.travelMode?.active;
-      const updated={...(profileData??{}),realLocation,...(travelOn?{}:{location:realLocation})};
-      profileData=updated;
-      lss('fu_profile_'+user.uid,updated);
-      try{await set(userRef(user.uid),updated)}catch{}
-      const a=document.querySelector('.screen.active');
-      if(a?.id==='home')renderHome();if(a?.id==='profiles')initSwipe();
-      if(a?.id==='me')updateMeScreen();
-    },()=>{},{timeout:8000,maximumAge:300000});
+    if(token!==session)return;
+    n.hidden=true;
+    if(!snap.exists())return finishProfile();
+    // Una cuenta existente nunca se sustituye por un registro parcial.
+    const p=snap.val();
+    if(p.uid!==user.uid||!publicCard(p))throw new Error('Perfil no válido');
+    // Mientras se prepara el catálogo, cada cuenta publica únicamente sus propios campos visibles.
+    startSession(user,p);
+    const generation=session;
+    set(ref(db,'publicProfiles/'+sk(user.uid)),publicCard(profileData)).catch(()=>{
+      if(session===generation){errors.add('public');notice()}
+    });
+  }catch{
+    if(token!==session)return;
+    n.hidden=false;n.innerHTML='No se pudo leer tu perfil. <button onclick="location.reload()">Reintentar</button> <button onclick="doLogout()">Salir</button>';
   }
-});
+}
+async function saveEdit(photoOnly){
+  if(!profileReady||busy('edit'))return;
+  const route=topRoute(),uid=myUid(),file=$(photoOnly?'pPhoto':'ePhoto').files[0],patch={};
+  if(photoOnly&&!file)return toast('Elegí una foto primero.');
+  if(!photoOnly){
+    const name=san($('eName').value,80),city=san($('eCity').value,80),country=san($('eCountry').value,80);
+    if(!name||!city||!country)return toast('Completá nombre, ciudad y país.');
+    Object.assign(patch,{name,n:name,gender:$('eGender').value,interestedIn:$('eInterested').value,bio:san($('eBio').value,300),intent:$('eIntent').value});
+    if(myProfile().travelMode?.active)Object.assign(patch,{realCity:city,realCountry:country});
+    else{
+      Object.assign(patch,{city,c:city,country});
+      if(!gps.fix&&(city!==homeFields().city||country!==homeFields().country))Object.assign(patch,{location:cityPoint(catalogCity(city,country)),realLocation:null});
+    }
+  }
+  const button=document.querySelector('#panelContent .auth-submit');button.disabled=true;
+  try{
+    await perform('edit',async valid=>{
+      if(file){
+        try{patch.img=await optimizedPhoto(file,uid);patch.photo=null}
+        catch(e){if(valid())toast(e.message);return}
+      }
+      if(!valid())return;
+      if(gps.fix&&!photoOnly){delete patch.location;delete patch.realLocation}
+      await writeProfile(uid,patch);
+      if(!valid())return;
+      profileData={...profileData,...patch};refreshArea();
+      if(topRoute()===route)closePanel();toast('Cambios guardados');
+    },'No se guardaron los cambios. Revisá tu conexión y volvé a intentar.');
+  }finally{button.disabled=false}
+}
+window._saveEdit=()=>saveEdit(false);window._savePhoto=()=>saveEdit(true);
+window.resendVerification=()=>perform('verify',async valid=>{await sendEmailVerification(currentUser);if(valid())toast('Revisá tu correo.')},'No pudimos enviar la verificación.');
+window.sendSecurityReset=()=>perform('reset',async valid=>{await sendPasswordResetEmail(auth,currentUser.email);if(valid())toast('Revisá tu correo.')},'No pudimos enviar el enlace.');
+
+
+function emptyProfilesText(){
+  if(peopleState==='loading'||registering&&!profileReady)return 'Buscando perfiles…';
+  if(!profileReady)return 'Necesitamos tu perfil para mostrarte personas compatibles.';
+  if(peopleState==='error')return 'No pudimos cargar los perfiles. Revisá tu conexión y volvé a abrir FortyUp.';
+  if(!visibilityReady())return 'Esperando tus preferencias de privacidad…';
+  const where=searchOrigin().country;
+  return 'Por ahora no hay perfiles compatibles'+(where?' en '+where:'')+'. Podés revisar tus preferencias o probar el Modo viaje.';
+}
 
 function updateHeader(){
   const p=myProfile(),name=p.name??p.n??'';
   if($('helloName'))$('helloName').textContent=name;
-  if($('topAvatar'))$('topAvatar').src=pImg(p);
-  if($('cityTop'))$('cityTop').textContent=[p.city??p.c,p.country].filter(Boolean).join(', ')||'Tu ciudad';
-  const tb=$('travelBanner');if(tb)tb.style.display=p.travelMode?.active?'block':'none';
+  setAvatar('topAvatar',pImg(p));
+  renderLocationStatus();
 }
 
 /* HOME */
 function renderHome(){renderPlansMini();renderHomeProfiles()}
 function renderHomeProfiles(){
   const el=$('homeProfiles');if(!el)return;
-  el.innerHTML=allProfiles().slice(0,4).map(pcHTML).join('');
+  const people=allProfiles().slice(0,4);
+  $('homeEmpty').textContent=people.length?'':emptyProfilesText();
+  el.innerHTML=people.map(pcHTML).join('');
   updateDiamondUI();
 }
-function pcHTML(p){
-  const img=esc(pImg(p)),name=esc(pName(p)),age=esc(String(p.age??p.a??'')),pid=esc(p.id??p.uid??'');
-  const dist=esc(distLabel(p)),sent=sentTo(pid),left=remainingDiamonds();
-  const tags=(p.tags??[]).slice(0,2).map(t=>`<span class="pc-tag">${esc(t)}</span>`).join('');
-  return `<div class="pc" onclick="window._openProfile('${pid}')">
-    <div class="pc-img" style="${img?`background-image:url("${img}")`:''}">
-      <div class="pc-over">
-        <div class="pc-name">${name}${age?`, <span style="font-size:.8rem;font-weight:400;font-family:Inter,sans-serif">${age}</span>`:''}</div>
-        <div class="pc-dist">📍 ${dist}</div>
-      </div>
-    </div>
-    <div class="pc-body">
-      ${p.intent?`<div class="pc-intent">${esc(p.intent)}</div>`:''}
-      <div class="pc-tags">${tags}</div>
-      <div class="pc-acts">
-        <button data-diamond-btn data-pid="${pid}" class="pc-gem${sent?' sent':''}" onclick="event.stopPropagation();window._sendDiamond('${pid}')">${sent?'✓ Enviado':(left>0?'💎 Diamante':'Sin 💎')}</button>
-        <button class="pc-chat" onclick="event.stopPropagation();window._startChat('${pid}')">💬 Chat</button>
-      </div>
-    </div>
-  </div>`;
-}
-
-/* PLANES */
-function myCityText(){
-  const p=myProfile();
-  return (p.travelMode?.active?p.travelMode.city:(p.city??p.c??'')).toLowerCase();
-}
-function plansNearMe(){
-  const my=myCityText();
-  const all=allPlans();
-  if(!my)return all;
-  return [...all].sort((a,b)=>{
-    const am=(a.city??'').toLowerCase().includes(my)?0:1;
-    const bm=(b.city??'').toLowerCase().includes(my)?0:1;
-    return am-bm;
-  });
-}
-function renderPlansMini(){
-  const hp=$('homePlans');if(!hp)return;
-  const note=$('homePlansNote');
-  const my=myCityText(),near=plansNearMe();
-  const anyMatch=near.some(p=>(p.city??'').toLowerCase().includes(my));
-  if(note){
-    if(my&&!anyMatch&&near.length){
-      note.style.display='block';
-      note.textContent=`No hay planes cargados en ${myProfile().travelMode?.active?myProfile().travelMode.city:myProfile().city??''} todavía. Te mostramos los demás planes de la comunidad.`;
-    }else{note.style.display='none';note.textContent=''}
-  }
-  hp.innerHTML=near.length?near.map(p=>`<div class="plan-chip" onclick="window._openEvent('${esc(p.id)}')">
-    <div class="plan-chip-img" style="background-image:url('${esc(p.img??'')}')"><div class="plan-chip-cat">${esc(p.category??'')}</div></div>
-    <div class="plan-chip-body"><div class="plan-chip-title">${esc(p.ico??'')} ${esc(p.title)}</div><div class="plan-chip-date">📅 ${esc(p.when??'')}</div></div>
-  </div>`).join(''):'<div class="empty" style="padding:.5rem 0 1rem;width:100%"><p>Todavía no hay planes cargados en la comunidad.</p></div>';
-}
-const attKey=()=>'fu_att_'+myUid();
-const isAttending=id=>ls(attKey(),[]).includes(id);
-
-/* Link a entradas/página oficial: usa el que cargó quien creó el plan,
-   o arma una búsqueda genérica si no hay uno cargado */
-function planTicketsUrl(p){
-  return p.ticketsUrl||('https://www.google.com/search?q='+encodeURIComponent(p.title+' entradas '+(p.city??'')));
-}
-
-function renderPlans(){
-  const mine=ls(attKey(),[]);
-  const myList=allPlans().filter(p=>mine.includes(p.id));
-  const secEl=$('myPlansSection'),lstEl=$('myPlansList');
-  if(secEl&&lstEl){
-    if(myList.length){
-      secEl.style.display='block';
-      lstEl.innerHTML=myList.map(p=>`<div class="mp-item" onclick="window._openEvent('${esc(p.id)}')">
-        <div class="mp-ico" style="${p.img?`background-image:url("${esc(p.img)}")`:''}">
-          ${!p.img?esc(p.ico??'📅'):''}
-        </div>
-        <div class="mp-info"><div class="mp-title">${esc(p.ico??'')} ${esc(p.title)}</div><div class="mp-when">📅 ${esc(p.when??'')} · 📍 ${esc(p.city??'')}</div></div>
-        <button class="mp-leave" onclick="event.stopPropagation();window._attendEvent('${esc(p.id)}')">Baja</button>
-      </div>`).join('');
-    }else{secEl.style.display='none'}
-  }
-  const pl=$('plansList');if(!pl)return;
-  pl.innerHTML=allPlans().map(p=>{
-    const going=isAttending(p.id);
-    return `<div class="plan-card" onclick="window._openEvent('${esc(p.id)}')">
-      <img class="plan-card-img" src="${esc(p.img??'')}" alt="${esc(p.title)}" loading="lazy">
-      <div class="plan-card-body">
-        <div class="plan-card-cat">${esc(p.category??'')}</div>
-        <div class="plan-card-title">${esc(p.ico??'')} ${esc(p.title)}</div>
-        <div class="plan-card-meta"><span>📍 ${esc(p.city??'')}</span><span>📅 ${esc(p.when??'')}</span></div>
-        <div class="plan-card-desc">${esc(p.desc??'')}</div>
-        <button class="btn-att ${going?'btn-att-in':'btn-att-go'}" onclick="event.stopPropagation();window._attendEvent('${esc(p.id)}')">
-          ${going?'✓ Vas a ir (cancelar)':'+ Sumarme'}
-        </button>
-        <a class="pa-btn pa-outline" style="display:block;text-align:center;margin-top:.5rem;text-decoration:none" href="${esc(planTicketsUrl(p))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🎟️ Entradas / página oficial</a>
-      </div>
-    </div>`;
-  }).join('');
-}
-window._attendEvent=function(id){
-  const a=ls(attKey(),[]),i=a.indexOf(id);
-  if(i>=0){a.splice(i,1);toast('Ya no vas a este plan')}else{a.push(id);toast('¡Te sumaste al plan! 🎉')}
-  lss(attKey(),a);
-  renderPlans();
-  // si está en la pantalla de perfil, actualizar la tarjeta de planes
-  if(document.querySelector('.screen.active')?.id==='me') renderMePlansCard();
-};
-window._openEvent=function(id){
-  const p=allPlans().find(x=>x.id===id);if(!p)return;
-  const going=isAttending(id);
-  $('panelContent').innerHTML=`
-    <img class="panel-img" src="${esc(p.img??'')}" alt="${esc(p.title)}" loading="lazy">
-    <div class="plan-card-cat">${esc(p.category??'')}</div>
-    <div class="panel-name" style="margin-top:.4rem">${esc(p.ico??'')} ${esc(p.title)}</div>
-    <div class="panel-sub">📍 ${esc(p.city??'')} · 📅 ${esc(p.when??'')}</div>
-    <div class="panel-bio">${esc(p.desc??'')}</div>
-    <button class="btn-att ${going?'btn-att-in':'btn-att-go'}" style="width:100%;padding:.9rem;border-radius:14px" onclick="window._attendEvent('${esc(p.id)}');closePanel()">
-      ${going?'✓ Vas a ir (cancelar)':'+ Sumarme a este plan'}
-    </button>
-    <a class="pa-btn pa-outline" style="display:block;text-align:center;margin-top:.6rem;text-decoration:none" href="${esc(planTicketsUrl(p))}" target="_blank" rel="noopener">🎟️ Entradas / página oficial</a>
-    <button class="pa-btn pa-surface" style="width:100%;margin-top:.6rem" onclick="window._openEventChat('${esc(p.id)}')">💬 Chat grupal del evento</button>`;
-  $('profilePanel').classList.add('open');
-};
-window.openCreateEvent=function(){
-  if(!myUid())return openAuth('reg');
-  $('panelContent').innerHTML=`
-    <div class="panel-name">Crear un plan</div>
-    <div class="panel-sub" style="margin-bottom:1rem">Visible para toda la comunidad FortyUp</div>
-    <div class="fg"><label>Título *</label><input id="evTitle" placeholder="Ej: Noche de tango en San Telmo"></div>
-    <div class="fg"><label>Cuándo *</label><input id="evWhen" placeholder="Ej: 15 junio 2026"></div>
-    <div class="fg"><label>Ciudad y lugar *</label><input id="evCity" placeholder="Ej: Buenos Aires · Bar El Federal"></div>
-    <div class="fg"><label>Categoría</label><select id="evCat"><option>Gastronomía</option><option>Música</option><option>Arte y cultura</option><option>Deportes</option><option>Viajes</option><option>Teatro</option><option>Otro</option></select></div>
-    <div class="fg"><label>Descripción</label><textarea id="evDesc" placeholder="Contá de qué se trata..."></textarea></div>
-    <div class="fg"><label>Link de entradas / página oficial (opcional)</label><input id="evTickets" placeholder="https://..."></div>
-    <button class="auth-submit" style="margin-top:.5rem" onclick="window._saveEvent()">Publicar plan</button>`;
-  $('profilePanel').classList.add('open');
-};
-window._saveEvent=async function(){
-  const title=san($('evTitle')?.value??'',120),when=san($('evWhen')?.value??'',60),city=san($('evCity')?.value??'',120);
-  if(!title||!when||!city)return toast('Completá los campos obligatorios');
-  let ticketsUrl=san($('evTickets')?.value??'',300);
-  if(ticketsUrl&&!/^https?:\/\//i.test(ticketsUrl))ticketsUrl='https://'+ticketsUrl;
-  const ev={id:'custom_'+Date.now(),title,when,city,category:$('evCat')?.value??'Otro',desc:san($('evDesc')?.value??'',400),ticketsUrl:ticketsUrl||'',img:'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=900&auto=format&fit=crop',ico:'📅',createdBy:myUid(),creatorName:pName(myProfile()),createdAt:new Date().toISOString()};
-  try{await set(ref(db,'events/'+sk(ev.id)),ev);toast('¡Plan publicado para la comunidad! 🎉')}
-  catch{remoteEventsCache=[ev,...remoteEventsCache];toast('Plan creado (sin conexión)')}
-  closePanel();renderPlans();renderPlansMini();
-};
-
-/* ── Grilla de perfiles (reemplaza swipe) ── */
 function renderProfilesGrid(){
   const grid=$('profilesGrid'),empty=$('profilesEmpty'),cnt=$('profilesCount');
   if(!grid)return;
   const arr=allProfiles();
-  if(cnt)cnt.textContent=arr.length?arr.length+' perfiles':'';
+  if(cnt)cnt.textContent=arr.length===1?'1 perfil':arr.length?arr.length+' perfiles':'';
+  $('profileMessage').textContent=arr.length?'':emptyProfilesText();
   if(!arr.length){
-    grid.style.display='none';
+    grid.replaceChildren();grid.style.display='none';
     if(empty)empty.style.display='block';
     return;
   }
@@ -1352,130 +1564,6 @@ function renderProfilesGrid(){
 }
 window.initSwipe=renderProfilesGrid; // compatibilidad con go('profiles')
 
-/* PANEL PERFIL */
-window._openProfile=function(pid){
-  const p=profileById(pid);if(!p)return toast('No encontré el perfil');
-  const dist=distLabel(p);
-  $('panelContent').innerHTML=`
-    ${pImg(p)?`<img class="panel-img" src="${esc(pImg(p))}" alt="${esc(pName(p))}" loading="lazy">`:''}
-    <div class="panel-name">${esc(pName(p))}${(p.age??p.a)?', '+esc(String(p.age??p.a)):''}</div>
-    <div class="panel-sub">📍 ${esc(dist)}${p.intent?' · '+esc(p.intent):''}</div>
-    ${p.bio?`<div class="panel-bio">${esc(p.bio)}</div>`:''}
-    <div class="pc-tags" style="margin-bottom:.5rem">${(p.tags??[]).map(t=>`<span class="pc-tag">${esc(t)}</span>`).join('')}</div>
-    <div class="panel-acts">
-      <button data-diamond-btn data-pid="${esc(pid)}" class="pa-btn pa-green${sentTo(pid)?' sent':''}" onclick="window._sendDiamond('${esc(pid)}')">${sentTo(pid)?'✓ Diamante enviado':'💎 Enviar diamante'}</button>
-      <button class="pa-btn pa-surface" onclick="window._startChat('${esc(pid)}')">💬 Chatear</button>
-      <button class="pa-btn pa-outline" onclick="window._toggleFav('${esc(pid)}')">⭐ Favorito</button>
-      <button class="pa-btn pa-danger" onclick="toast('Usuario bloqueado');closePanel()">🚫 Bloquear</button>
-    </div>`;
-  $('profilePanel').classList.add('open');updateDiamondUI();
-};
-window.closePanel=()=>$('profilePanel').classList.remove('open');
-
-/* CHAT */
-window.currentChat=null;
-function startChat(p,pid){
-  if(!myUid())return openAuth('log');
-  if(!hasMatch(pid))return toast('Hacé match de diamante para chatear 💎');
-  window.currentChat={id:pid,name:pName(p),img:pImg(p)};
-  if($('chatName'))$('chatName').textContent=pName(p);
-  if($('chatAvatar'))$('chatAvatar').src=pImg(p);
-  const u=ls('fu_unread_'+myUid(),{});delete u[pid];lss('fu_unread_'+myUid(),u);
-  updateMsgDot();go('chat');
-  if(chatUnsub){try{chatUnsub()}catch{}}
-  const cr=chatRef(myUid(),pid);
-  const cb=snap=>{
-    const box=$('chatBox');if(!box)return;
-    const msgs=snap.exists()?Object.values(snap.val()??{}).sort((a,b)=>String(a.at??'').localeCompare(String(b.at??''))):[];
-    if(!msgs.length){box.innerHTML='<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--t3);text-align:center;padding:2rem"><div style="font-size:2rem;opacity:.25;margin-bottom:.65rem">🔒</div><p style="font-size:.82rem;line-height:1.6">Conversación privada y segura.<br>¡Rompé el hielo!</p></div>';return}
-    box.innerHTML=msgs.map(m=>`<div class="bubble ${m.fromUid===myUid()?'mine':'theirs'}">${esc(m.text??'')}<div class="btime">${esc(m.time??'')}</div></div>`).join('');
-    requestAnimationFrame(()=>box.scrollTop=box.scrollHeight);
-  };
-  onValue(cr,cb);chatUnsub=()=>off(cr,'value',cb);
-}
-window._startChat=function(pid){const p=profileById(pid);if(!p)return toast('No encontré el perfil');closePanel();startChat(p,pid)};
-window.deleteCurrentChat=async function(){
-  const chat=window.currentChat;if(!chat||!myUid())return;
-  if(!confirm('¿Eliminar esta conversación? Los mensajes se borrarán para ambos.'))return;
-  if(chatUnsub){try{chatUnsub()}catch{};chatUnsub=null}
-  try{await remove(chatRef(myUid(),chat.id))}catch{}
-  try{await remove(idxRef(myUid(),chat.id))}catch{}
-  try{await remove(idxRef(chat.id,myUid()))}catch{}
-  window.currentChat=null;toast('Conversación eliminada');go('messages');
-};
-window.sendMsg=async function(){
-  const chat=window.currentChat;if(!chat||!myUid())return;
-  const input=$('chatInput'),text=san(input?.value??'',1000);if(!text)return;
-  const msg={fromUid:myUid(),fromName:pName(myProfile()),text,time:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),at:new Date().toISOString()};
-  if(input){input.value='';input.style.height='auto'}
-  const box=$('chatBox');
-  if(box){const b=document.createElement('div');b.className='bubble mine';b.innerHTML=esc(text)+'<div class="btime">'+msg.time+'</div>';box.appendChild(b);box.scrollTop=box.scrollHeight}
-  try{await push(chatRef(myUid(),chat.id),msg)}catch{}
-  try{
-    await set(idxRef(myUid(),chat.id),{id:chat.id,name:chat.name,img:chat.img??'',lastText:text,at:msg.at});
-    await set(idxRef(chat.id,myUid()),{id:myUid(),name:pName(myProfile()),img:pImg(myProfile()),lastText:text,at:msg.at});
-  }catch{}
-};
-
-/* ── CHAT GRUPAL DE EVENTO ── */
-window.currentEventChat=null;
-let evChatUnsub=null;
-const evChatRef=eid=>ref(db,'eventChats/'+sk(eid)+'/messages');
-window._openEventChat=function(eventId){
-  if(!myUid())return openAuth('log');
-  const p=allPlans().find(x=>x.id===eventId);if(!p)return toast('No encontré el evento');
-  window.currentEventChat={id:eventId,title:p.title,img:p.img};
-  if($('evChatName'))$('evChatName').textContent=p.title;
-  if($('evChatImg'))$('evChatImg').src=p.img??'';
-  closePanel();go('eventChat');
-  if(evChatUnsub){try{evChatUnsub()}catch{}}
-  const cr=evChatRef(eventId);
-  const cb=snap=>{
-    const box=$('evChatBox');if(!box)return;
-    const msgs=snap.exists()?Object.values(snap.val()??{}).sort((a,b)=>String(a.at??'').localeCompare(String(b.at??''))):[];
-    if(!msgs.length){box.innerHTML='<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--t3);text-align:center;padding:2rem"><div style="font-size:2rem;opacity:.25;margin-bottom:.65rem">💬</div><p style="font-size:.82rem;line-height:1.6">Sé el primero en escribir.<br>Los que se suman a este plan pueden chatear acá.</p></div>';return}
-    box.innerHTML=msgs.map(m=>{
-      const mine=m.fromUid===myUid();
-      const head=mine?'':`<div class="ev-msg-name" onclick="window._openProfile('${esc(m.fromUid)}')" style="font-size:.7rem;font-weight:600;color:var(--gr2);margin-bottom:.15rem;cursor:pointer">${esc(m.fromName??'Alguien')}</div>`;
-      return `<div class="bubble ${mine?'mine':'theirs'}">${head}${esc(m.text??'')}<div class="btime">${esc(m.time??'')}</div></div>`;
-    }).join('');
-    requestAnimationFrame(()=>box.scrollTop=box.scrollHeight);
-  };
-  onValue(cr,cb);evChatUnsub=()=>off(cr,'value',cb);
-};
-window.sendEventMsg=async function(){
-  const chat=window.currentEventChat;if(!chat||!myUid())return;
-  if(!isAttending(chat.id))return toast('Sumate al plan primero para participar del chat 🎉');
-  const input=$('evChatInput'),text=san(input?.value??'',1000);if(!text)return;
-  const msg={fromUid:myUid(),fromName:pName(myProfile()),text,time:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),at:new Date().toISOString()};
-  if(input){input.value='';input.style.height='auto'}
-  try{await push(evChatRef(chat.id),msg)}catch{toast('No se pudo enviar. Revisá tu conexión.')}
-};
-
-/* MENSAJES */
-function updateMsgDot(){const u=ls('fu_unread_'+myUid(),{});const dot=$('msgDot');if(dot)dot.classList.toggle('show',Object.values(u).some(Boolean))}
-function renderMessages(){
-  const list=$('msgList');if(!list)return;
-  get(ref(db,'chatIndex/'+sk(myUid()))).then(snap=>{
-    if(!snap.exists()){list.innerHTML='<div class="empty"><div class="empty-ico">💬</div><p>Todavía no tenés mensajes.<br>Enviá un diamante para conectar.</p></div>';return}
-    const items=Object.values(snap.val()??{}).sort((a,b)=>String(b.at??'').localeCompare(String(a.at??'')));
-    list.innerHTML=items.map(item=>{
-      const p=profileById(item.id)??{};
-      return `<div class="msg-item" onclick="window._startChat('${esc(item.id)}')">
-        <img class="msg-av" src="${esc(item.img??pImg(p))}" alt="">
-        <div class="msg-info"><div class="msg-name">${esc(item.name??pName(p))}</div><div class="msg-prev">${esc(item.lastText??'Mensaje')}</div></div>
-        <div class="msg-time">${esc(item.at?new Date(item.at).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}):'')}
-        </div>
-      </div>`;
-    }).join('');
-  }).catch(()=>{list.innerHTML='<div class="empty"><div class="empty-ico">💬</div><p>No hay mensajes todavía.</p></div>'});
-}
-
-/* ═══════════════════════════════════════════
-   MI PERFIL — actualización PARCIAL (no re-renderiza el HTML fijo)
-   Eso es lo que eliminaba el parpadeo y el bug
-   del link "Mis planes" que hacía desaparecer el perfil.
-═══════════════════════════════════════════ */
 function updateMeScreen(){
   const p=myProfile();
   const name=p.name??p.n??'';
@@ -1506,124 +1594,30 @@ function updateMeScreen(){
 
   /* Acciones rápidas */
   const favSub=$('meqFavSub');
-  if(favSub)favSub.textContent=ls('fu_favs_'+myUid(),[]).length+' guardados';
-  const gpsSub=$('meqGpsSub');
-  if(gpsSub)gpsSub.textContent=p.travelMode?.active?`✈️ Viaje: ${p.travelMode.city}`:(p.location?'Activa · cambiar':'Activar');
-
-  /* Topbar */
-  if($('topAvatar'))$('topAvatar').src=img;
-  if($('helloName'))$('helloName').textContent=name;
-  if($('cityTop'))$('cityTop').textContent=city||'Tu ciudad';
+  if(favSub)favSub.textContent=favoriteIds().length+' guardados';
+  $('verification').textContent=currentUser?.emailVerified?'Email verificado':'Email sin verificar';
+  updateHeader();
 
   /* Planes card */
   renderMePlansCard();
 }
 
-/* Alias para retrocompatibilidad */
-function renderMe(){updateMeScreen()}
-
-/* ── Tarjeta Mis Planes en perfil ── */
-function renderMePlansCard(){
-  const el=$('mePlansCard');if(!el)return;
-  const attending=ls(attKey(),[]);
-  const myAttending=allPlans().filter(p=>attending.includes(p.id));
-  const myCreated=remoteEventsCache.filter(p=>p.createdBy&&p.createdBy===myUid());
-  // deduplicar: un plan creado que también asiste no aparece duplicado
-  const createdIds=new Set(myCreated.map(p=>p.id));
-  const attendingOnly=myAttending.filter(p=>!createdIds.has(p.id));
-
-  const total=myAttending.length+myCreated.length-(myAttending.filter(p=>createdIds.has(p.id)).length);
-
-  if(!myAttending.length&&!myCreated.length){
-    el.innerHTML=`<div class="mpc">
-      <div class="mpc-head"><div class="mpc-title">🗓️ Mis Planes</div><div class="mpc-badge">0</div></div>
-      <div class="mpc-empty">No tenés planes todavía.<br><strong>Sumate a uno desde la sección Planes</strong></div>
-    </div>`;
-    return;
-  }
-
-  function planRow(p,isCreated){
-    const thumb=p.img?`background-image:url("${esc(p.img)}")`:'';
-    const chatPid=p.createdBy&&p.createdBy!==myUid()?p.createdBy:null;
-    return `<div class="mpc-item" onclick="window._openEvent('${esc(p.id)}')">
-      <div class="mpc-thumb" style="${thumb}">${!p.img?esc(p.ico??'📅'):''}</div>
-      <div class="mpc-info">
-        <div class="mpc-name">${esc(p.ico??'')} ${esc(p.title)}</div>
-        <div class="mpc-meta">📅 ${esc(p.when??'')} · 📍 ${esc(p.city??'')}${isCreated?' · <span style="color:var(--gr2)">Creado por vos</span>':''}</div>
-      </div>
-      <div class="mpc-acts">
-        ${chatPid?`<button class="mpc-btn mpc-btn-chat" onclick="event.stopPropagation();window._startChat('${esc(chatPid)}')">💬</button>`:''}
-        ${!isCreated?`<button class="mpc-btn mpc-btn-leave" onclick="event.stopPropagation();window._attendEvent('${esc(p.id)}');renderMePlansCard()">Baja</button>`:''}
-        <button class="mpc-btn mpc-btn-ver" onclick="event.stopPropagation();window._openEvent('${esc(p.id)}')">Ver</button>
-      </div>
-    </div>`;
-  }
-
-  let html=`<div class="mpc">
-    <div class="mpc-head"><div class="mpc-title">🗓️ Mis Planes</div><div class="mpc-badge">${total}</div></div>`;
-
-  if(myCreated.length){
-    html+=`<div class="mpc-section">Creados por mí</div>`;
-    html+=myCreated.map(p=>planRow(p,true)).join('');
-  }
-  if(attendingOnly.length){
-    html+=`<div class="mpc-section">Voy a ir</div>`;
-    html+=attendingOnly.map(p=>planRow(p,false)).join('');
-  }
-  html+=`</div>`;
-  el.innerHTML=html;
-}
-
-function showFavs(){
-  const favs=ls('fu_favs_'+myUid(),[]).map(profileById).filter(Boolean);
-  $('panelContent').innerHTML=`<div class="panel-name" style="margin-bottom:1rem">⭐ Favoritos</div>${favs.length?favs.map(p=>`<div class="msg-item" onclick="window._openProfile('${esc(p.id??p.uid??'')}')"><img class="msg-av" src="${esc(pImg(p))}" alt=""><div class="msg-info"><div class="msg-name">${esc(pName(p))}</div><div class="msg-prev">${esc(p.city??p.c??'')}</div></div></div>`).join(''):'<div class="empty"><div class="empty-ico">⭐</div><p>No tenés favoritos todavía.</p></div>'}`;
-  $('profilePanel').classList.add('open');
-}
-
-/* FIX: las tarjetas Enviados/Recibidos/Matches en "Mis Diamantes" no hacían
-   nada al tocarlas. Ahora abren un panel con la lista de perfiles de cada
-   categoría, reutilizando el mismo patrón que Favoritos. */
-window.showDiamondList=function(type){
-  const r=getDiamonds();
-  const ids=type==='sent'?r.sent.map(x=>x.to):type==='received'?r.received.map(x=>x.from):r.matches;
-  const list=[...new Set(ids)].map(profileById).filter(Boolean);
-  const titles={sent:'💎 Enviados',received:'💎 Recibidos',matches:'💎 Matches'};
-  const empties={sent:'Todavía no enviaste diamantes.',received:'Todavía no recibiste diamantes.',matches:'Todavía no tenés matches.'};
-  $('panelContent').innerHTML=`<div class="panel-name" style="margin-bottom:1rem">${titles[type]}</div>${list.length?list.map(p=>{
-    const pid=p.id??p.uid??'';
-    const chatBtn=type==='matches'?`<button class="mpc-btn mpc-btn-chat" onclick="event.stopPropagation();window._startChat('${esc(pid)}')">💬</button>`:'';
-    return `<div class="msg-item" onclick="window._openProfile('${esc(pid)}')"><img class="msg-av" src="${esc(pImg(p))}" alt=""><div class="msg-info"><div class="msg-name">${esc(pName(p))}</div><div class="msg-prev">${esc(p.city??p.c??'')}</div></div>${chatBtn}</div>`;
-  }).join(''):`<div class="empty"><div class="empty-ico">💎</div><p>${empties[type]}</p></div>`}`;
-  $('profilePanel').classList.add('open');
-};
-
-/* Ver foto de perfil en grande + cambiarla directo desde el avatar */
-window.showPhotoPanel=function(){
+function photoPanel(){
   const p=myProfile(),img=pImg(p);
   $('panelContent').innerHTML=`
     <div class="panel-name" style="margin-bottom:1rem">Foto de perfil</div>
     ${img?`<img class="panel-img" src="${esc(img)}" alt="Tu foto">`:'<div class="empty"><div class="empty-ico">🖼️</div><p>Todavía no subiste una foto.</p></div>'}
-    <div class="fg" style="margin-top:1rem"><label>Cambiar foto</label><input id="pPhoto" type="file" accept="image/*"></div>
+    <div class="fg" style="margin-top:1rem"><label>Cambiar foto</label><input id="pPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>
     <button class="auth-submit" onclick="window._savePhoto()">Guardar foto</button>`;
   $('profilePanel').classList.add('open');
 };
-window._savePhoto=async function(){
-  const f=$('pPhoto')?.files?.[0];if(!f)return toast('Elegí una imagen primero');
-  let img;try{img=await uploadProfilePhoto(myUid(),f)}catch(e){try{const blob=await compressImage(f,560,.72);img=await blobToDataURL(blob)}catch{return toast(e.message||'No pude subir la foto')}}
-  const p=myProfile();
-  const updated={...p,img,photo:img};
-  profileData=updated;lss('fu_profile_'+myUid(),updated);
-  try{await set(userRef(myUid()),updated);toast('Foto actualizada ✓')}catch{toast('Guardada localmente ✓')}
-  closePanel();updateMeScreen();
-};
-
-function showEditPanel(){
-  const p=myProfile();
+function editPanel(){
+  const p=myProfile(),base=homeFields();
   $('panelContent').innerHTML=`
     <div class="panel-name" style="margin-bottom:1rem">Editar perfil</div>
     <div class="fg"><label>Nombre</label><input id="eName" value="${esc(p.name??p.n??'')}"></div>
-    <div class="fg"><label>Ciudad</label><input id="eCity" value="${esc(p.city??p.c??'')}"></div>
-    <div class="fg"><label>País</label><input id="eCountry" value="${esc(p.country??countryOf(p))}"></div>
+    <div class="fg"><label>Ciudad</label><input id="eCity" value="${esc(base.city)}"></div>
+    <div class="fg"><label>País</label><input id="eCountry" value="${esc(base.country)}"></div>
     <div class="fg"><label>Soy</label><select id="eGender"><option value="hombre"${p.gender==='hombre'?' selected':''}>Hombre</option><option value="mujer"${p.gender==='mujer'?' selected':''}>Mujer</option><option value="otro"${p.gender==='otro'?' selected':''}>Otro / no binario</option></select></div>
     <div class="fg"><label>Me interesa conocer</label><select id="eInterested"><option value="hombre"${p.interestedIn==='hombre'?' selected':''}>Hombres</option><option value="mujer"${p.interestedIn==='mujer'?' selected':''}>Mujeres</option><option value="todos"${!p.interestedIn||p.interestedIn==='todos'?' selected':''}>Todos</option></select></div>
     <div class="fg"><label>Bio</label><textarea id="eBio">${esc(p.bio??'')}</textarea></div>
@@ -1633,25 +1627,7 @@ function showEditPanel(){
   $('profilePanel').classList.add('open');
 }
 
-window._saveEdit=async function(){
-  const p=myProfile();
-  const name=san($('eName')?.value??'',80)||p.name;
-  const city=san($('eCity')?.value??'',80)||p.city;
-  const country=san($('eCountry')?.value??'',80)||p.country||countryOf(p);
-  const gender=$('eGender')?.value??p.gender??'';
-  const interestedIn=$('eInterested')?.value??p.interestedIn??'todos';
-  const bio=san($('eBio')?.value??'',300);
-  const intent=$('eIntent')?.value??p.intent;
-  let img=p.img;
-  if($('ePhoto')?.files?.[0]){const f=$('ePhoto').files[0];try{img=await uploadProfilePhoto(myUid(),f)}catch{const blob=await compressImage(f,560,.72);img=await blobToDataURL(blob)}}
-  const updated={...p,name,n:name,city,c:city,country,gender,interestedIn,bio,intent,img,photo:img};
-  profileData=updated;lss('fu_profile_'+myUid(),updated);
-  try{await set(userRef(myUid()),updated);toast('Perfil actualizado ✓')}catch{toast('Guardado localmente ✓')}
-  closePanel();updateMeScreen();
-};
-
-window._sendDiamond=pid=>sendDiamond(pid);
-window.showSecurityPanel=function(){
+function securityPanel(){
   const u=currentUser;
   $('panelContent').innerHTML=`
     <div class="panel-name">🔒 Seguridad</div>
@@ -1665,77 +1641,673 @@ window.showSecurityPanel=function(){
     <p style="font-size:.68rem;color:var(--t3);line-height:1.55;margin-top:1rem">Nunca compartas tu contraseña ni códigos de acceso. FortyUp no te los pedirá por chat.</p>`;
   $('profilePanel').classList.add('open');
 };
-window.resendVerification=async function(){try{if(!currentUser)return;await sendEmailVerification(currentUser);toast('Email de verificación enviado ✓')}catch(e){toast('No pude enviar el email ahora')}};
-window.sendSecurityReset=async function(){try{const email=currentUser?.email;if(!email)return;await sendPasswordResetEmail(auth,email);toast('Te enviamos un email para cambiar la contraseña ✓')}catch(e){toast('No pude enviar el email ahora')}};
 
-window._toggleFav=function(pid){
-  const favs=ls('fu_favs_'+myUid(),[]),i=favs.indexOf(pid);
-  if(i>=0){favs.splice(i,1);toast('Quitado de favoritos')}else{favs.push(pid);toast('⭐ Guardado en favoritos')}
-  lss('fu_favs_'+myUid(),favs);
-};
-
-/* Vuelve a la ubicación real (GPS) y apaga el Modo Viaje si estaba activo */
-function updateGPS(){
-  if(!navigator.geolocation)return toast('Geolocalización no disponible');
-  toast('Obteniendo ubicación...');
-  navigator.geolocation.getCurrentPosition(async pos=>{
-    const location={lat:pos.coords.latitude,lng:pos.coords.longitude,at:new Date().toISOString()};
-    const p=profileData??{};
-    const realCity=p.travelMode?.active?(p.realCity??p.city):p.city;
-    const inferred=countryOf({...p,city:realCity,c:realCity});
-    const updated={...p,location,realLocation:location,city:realCity,c:realCity,country:p.realCountry??p.country??inferred,travelMode:{active:false}};
-    profileData=updated;lss('fu_profile_'+myUid(),updated);
-    try{await set(userRef(myUid()),updated)}catch{}
-    toast('Ubicación actualizada 📍');
-    const a=document.querySelector('.screen.active');
-    if(a?.id==='home')renderHome();if(a?.id==='profiles')initSwipe();
-    updateMeScreen();
-  },()=>toast('No pude obtener la ubicación. Revisá los permisos.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+/* Los datos de otra persona sólo se interpolan como texto o atributos de datos. */
+function action(type,id){return `data-act="${type}" data-id="${esc(id)}"`}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el||el.disabled||!profileReady)return;
+  const {act,id}=el.dataset;
+  const handlers={person:window._openProfile,event:window._openEvent,chat:openChat,group:openGroup,
+    attend:attendEvent,gem:sendDiamond,fav:toggleFavorite,block:toggleBlock,tickets:()=>{}};
+  if(Object.hasOwn(handlers,act)&&idOK(id))handlers[act](id);
+});
+function favoriteIds(){return Object.values(state.favorites||{}).filter(id=>!excluded(id))}
+function socialReady(){return visibilityReady()&&['sent','received'].every(k=>!loading.has(k)&&!errors.has(k))}
+function getDiamonds(){
+  const raw=entries(state.sent).filter(([k,d])=>d?.from===myUid()&&idOK(d.to)&&sk(d.to)===k).map(([,d])=>d);
+  const received=entries(state.received).filter(([k,d])=>d?.to===myUid()&&!excluded(d.from)&&sk(d.from)===k).map(([,d])=>d);
+  const sent=raw.filter(d=>!excluded(d.to));
+  const incoming=new Set(received.map(d=>d.from));
+  return {raw,sent,received,matches:sent.filter(d=>incoming.has(d.to)).map(d=>d.to)};
 }
-
-/* ── Modo Viaje: simular ubicación en otra ciudad (afecta planes cerca y perfiles cerca) ── */
-window.showLocationPanel=function(cityFilter){
-  const p=myProfile();
-  const q=(cityFilter??'').trim().toLowerCase();
-  const results=q?CITIES.filter(c=>c.name.toLowerCase().includes(q)||c.country.toLowerCase().includes(q)).slice(0,8):[];
-  const travel=p.travelMode?.active;
-  $('panelContent').innerHTML=`
-    <div class="panel-name" style="margin-bottom:.3rem">📍 Ubicación</div>
-    ${travel?`<div class="panel-sub" style="margin-bottom:1rem;color:var(--gr2)">Modo viaje activo: viendo ${esc(p.travelMode.city)} como si estuvieras ahí.</div>
-       <button class="auth-submit" style="margin-bottom:1.1rem" onclick="window.updateGPS();closePanel()">Volver a mi ubicación real</button>`
-      :`<div class="panel-sub" style="margin-bottom:1rem">Tu ubicación real se usa para mostrarte planes y perfiles cerca tuyo.</div>`}
-    <div class="fg"><label>Activar modo viaje — buscá una ciudad</label>
-      <input id="travelCityInput" placeholder="Ej: Zurich" value="${esc(cityFilter??'')}" oninput="window.showLocationPanel(this.value)">
-    </div>
-    <div id="travelCityResults">
-      ${results.length?results.map(c=>`<div class="msg-item" onclick="window._activateTravelMode('${esc(c.name)}')">
-          <div class="msg-info"><div class="msg-name">${esc(c.name)}</div><div class="msg-prev">${esc(c.country)}</div></div>
-        </div>`).join(''):q?'<div class="empty"><p>No encontré esa ciudad.</p></div>':''}
+function hasMatch(id){return socialReady()&&getDiamonds().matches.includes(id)}
+function sentTo(id){
+  const d=state.sent?.[sk(id)];
+  return !!d&&(d.day||todayKey(new Date(d.at)))===todayKey();
+}
+function spentToday(){
+  const receivers=getDiamonds().raw.filter(d=>sentTo(d.to)).map(d=>d.to);
+  return new Set([...receivers,...Object.values(state.slots||{})]).size;
+}
+function remainingDiamonds(){return Math.max(0,DAILY-spentToday())}
+function updateDiamondUI(){
+  const valid=socialReady()&&!loading.has('slots')&&!errors.has('slots');
+  const d=getDiamonds(),left=remainingDiamonds();
+  for(const id of ['diamAvail','diamAvail2'])$(id).textContent=valid?left:'—';
+  for(const [k,n] of [['diamSent',d.sent.length],['diamReceived',d.received.length],['diamMatches',d.matches.length]])$(k).textContent=socialReady()?n:'—';
+  for(const btn of document.querySelectorAll('[data-act="gem"]')){
+    const id=btn.dataset.id,full=btn.classList.contains('pa-btn'),sent=sentTo(id);
+    btn.classList.toggle('sent',sent);
+    btn.disabled=!valid||sent||!left||busy('diamond')||excluded(id);
+    btn.textContent=!valid?'Sin datos':sent?'✓ Enviado':!left?'Sin cupo':full?'💎 Enviar diamante':'💎 Enviar';
+    btn.title=sent?'Ya le enviaste un diamante hoy':!left?'Agotaste el cupo de hoy':'Enviar un diamante';
+  }
+}
+function detectMatches(){
+  if(!socialReady()||busy('diamond'))return;
+  const matches=getDiamonds().matches,previous=matchHistory;
+  matchHistory=new Set(matches);
+  if(!previous)return;
+  const added=matches.find(id=>!previous.has(id)&&profileById(id));
+  if(!added)return;
+  if(['person','profiles','home','diamonds','messages'].includes(topRoute()?.type)&&!returning)visit('match',added);
+  else toast('Nuevo match con '+pName(profileById(added)));
+}
+function renderMatch(id){
+  const p=profileById(id);
+  $('matchText').textContent=p&&hasMatch(id)?'Vos y '+pName(p)+' se enviaron un diamante. ¡Ya pueden chatear!':'El match ya no está disponible.';
+  $('matchChatBtn').hidden=!p||!hasMatch(id);
+  $('matchChatBtn').onclick=()=>openChat(id,true);
+  $('matchPopup').classList.add('show');
+}
+async function sendDiamond(id){
+  if(!socialReady()||errors.has('slots')||loading.has('slots')||busy('diamond'))return;
+  if(!profileById(id)||sentTo(id)||!remainingDiamonds())return;
+  const from=myUid(),a=sk(from),b=sk(id),day=todayKey(),at=new Date().toISOString();
+  const slot=[0,1,2,3,4].find(n=>!state.slots?.[n]);
+  if(slot===undefined)return;
+  const already=hasMatch(id);
+  const sent={from,to:id,at,day,slot:String(slot)};
+  const task=perform('diamond',async valid=>{
+    await rootUpdate({['diamondsSent/'+a+'/'+b]:sent,['diamondsReceived/'+b+'/'+a]:sent,['diamondSlots/'+a+'/'+day+'/'+slot]:id});
+    if(valid()&&(already||!hasMatch(id)))toast('Diamante enviado');
+  },'No se pudo enviar el diamante. Revisá la conexión o el cupo de hoy.');
+  const owner=session;
+  updateDiamondUI();await task;
+  if(owner===session){updateDiamondUI();detectMatches()}
+}
+function pcHTML(p){
+  const id=p.uid;
+  return `<article class="pc" ${action('person',id)} role="button" tabindex="0" aria-label="Ver perfil de ${esc(pName(p))}">
+    <div class="pc-img">${photo(p.img,'card-photo')}<div class="pc-over">
+      <div class="pc-name">${esc(p.name)}, <span>${esc(p.age)}</span></div>
+      <div class="pc-dist">📍 ${esc(distLabel(p))}</div>
+    </div></div>
+    <div class="pc-body">${p.intent?`<div class="pc-intent">${esc(p.intent)}</div>`:''}
+      <div class="pc-tags">${p.tags.slice(0,2).map(t=>`<span class="pc-tag">${esc(t)}</span>`).join('')}</div>
+      <div class="pc-acts">
+        <button class="pc-gem" ${action('gem',id)}>💎 Enviar</button>
+        <button class="pc-chat" ${action(hasMatch(id)?'chat':'person',id)}>${hasMatch(id)?'Chat':'Ver perfil'}</button>
+      </div>
+    </div></article>`;
+}
+function personPanel(id){
+  const p=profileById(id);
+  if(!p){$('panelContent').innerHTML='<p class="loc-note">Este perfil ya no está disponible.</p>';return}
+  $('panelContent').innerHTML=`${photo(p.img,'panel-img')}
+    <div class="panel-name">${esc(p.name)}, ${p.age}</div>
+    <div class="panel-sub">📍 ${esc(distLabel(p))} ${p.intent?' · '+esc(p.intent):''}</div>
+    <div class="panel-bio">${esc(p.bio)}</div>
+    <div class="pc-tags">${p.tags.map(t=>`<span class="pc-tag">${esc(t)}</span>`).join('')}</div>
+    <div class="panel-acts">
+      <button class="pa-btn pa-green" ${action('gem',id)}>💎 Enviar diamante</button>
+      ${hasMatch(id)?`<button class="pa-btn pa-surface" ${action('chat',id)}>💬 Chatear</button>`:'<p class="loc-note">El chat se habilita cuando ambos se envían un diamante.</p>'}
+      <button class="pa-btn pa-outline" ${action('fav',id)}>${favoriteIds().includes(id)?'Quitar de favoritos':'⭐ Agregar a favoritos'}</button>
+      <button class="pa-btn pa-danger" ${action('block',id)}>Bloquear</button>
     </div>`;
+  updateDiamondUI();
+}
+function personList(kind){
+  const d=getDiamonds();
+  const titles={favorites:'Favoritos',sent:'Enviados',received:'Recibidos',matches:'Matches',blocks:'Personas bloqueadas'};
+  const keys={favorites:favoriteIds(),sent:d.sent.map(v=>v.to),received:d.received.map(v=>v.from),matches:d.matches,blocks:Object.values(state.blocks||{})};
+  const ready=['favorites','blocks'].includes(kind)?!errors.has(kind)&&!loading.has(kind):socialReady();
+  const rows=(keys[kind]||[]).map(id=>{
+    const blocked=kind==='blocks',p=blocked?allUsersCache.find(x=>x.uid===id):profileById(id);
+    if(!p&&!blocked&&!['favorites'].includes(kind))return '';
+    const name=p?pName(p):'Perfil no disponible';
+    return `<div class="msg-item" ${blocked||!p?'':action('person',id)}>
+      ${photo(pImg(p),'msg-av')}<div class="msg-info"><div class="msg-name">${esc(name)}</div><div class="msg-prev">${esc(p?.city)}</div></div>
+      ${blocked?`<button class="loc-action" ${action('block',id)}>Desbloquear</button>`:
+        kind==='matches'?`<button class="loc-action" ${action('chat',id)}>Chat</button>`:
+        kind==='favorites'?`<button class="loc-action" ${action('fav',id)}>Quitar</button>`:''}</div>`;
+  }).join('');
+  $('panelContent').innerHTML=`<div class="panel-name">${titles[kind]||'Perfiles'}</div>${ready&&rows?rows:`<div class="empty"><p>${ready?'Todavía no hay perfiles en esta lista.':'Lista pendiente de sincronización.'}</p></div>`}`;
+}
+async function toggleFavorite(id){
+  if(!visibilityReady()||excluded(id)||errors.has('favorites')||loading.has('favorites'))return toast('No se pudieron consultar tus favoritos.');
+  const had=favoriteIds().includes(id);
+  await perform('favorite:'+id,async valid=>{
+    await set(ref(db,'favorites/'+myUid()+'/'+sk(id)),had?null:id);
+    if(valid())toast(had?'Quitado de favoritos':'Agregado a favoritos');
+  });
+}
+async function toggleBlock(id){
+  const a=sk(myUid()),b=sk(id),had=!!state.blocks?.[b];
+  if(!visibilityReady()||!idOK(id)||!confirm(had?'¿Desbloquear este perfil?':'¿Bloquear a esta persona? Se ocultarán su perfil y sus mensajes.'))return;
+  const route=topRoute();
+  await perform('block:'+id,async valid=>{
+    const patch={['blocks/'+a+'/'+b]:had?null:id,['blockedBy/'+b+'/'+a]:had?null:myUid()};
+    if(!had)patch['favorites/'+myUid()+'/'+b]=null;
+    await rootUpdate(patch);
+    if(!valid())return;
+    if(!had&&topRoute()===route)backScreen();
+    toast(had?'Perfil desbloqueado':'Perfil bloqueado');
+  },'No se pudo actualizar el bloqueo. Volvé a intentar.');
+}
+Object.assign(window,{_sendDiamond:sendDiamond,_toggleFav:toggleFavorite});
+
+
+
+/* Fechas locales: conservar la compatibilidad con los planes escritos en texto libre. */
+const months='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+function endDate(raw){
+  const s=normText(raw).replace(/\bsetiembre\b/g,'septiembre');
+  let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(m)return new Date(+m[1],+m[2]-1,+m[3],23,59,59,999);
+  m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+  if(m)return new Date(+m[3],+m[2]-1,+m[1],23,59,59,999);
+  const year=Number(s.match(/\b(20\d\d)\b/)?.[1]);
+  if(!year)return null;
+  const hit=[...s.matchAll(new RegExp('\\b('+months.join('|')+')\\b','g'))].at(-1);
+  if(!hit)return new Date(year,11,31,23,59,59,999);
+  const month=months.indexOf(hit[0]),lastDay=new Date(year,month+1,0).getDate();
+  const day=Number(s.slice(0,hit.index).match(/(\d{1,2})\s*(?:de\s*)?$/)?.[1])||lastDay;
+  return new Date(year,month,Math.min(day,lastDay),23,59,59,999);
+}
+function allPlans(){
+  const map=new Map(DE.map(p=>[p.id,p]));
+  for(const p of remoteEventsCache)if(!excluded(p.createdBy)||!p.createdBy)map.set(p.id,p);
+  return [...map.values()].filter(p=>{const end=endDate(p.when);return !end||end.getTime()>=Date.now()})
+    .sort((a,b)=>(endDate(a.when)?.getTime()??Infinity)-(endDate(b.when)?.getTime()??Infinity));
+}
+function localPlan(p){
+  const city=normText(searchOrigin().city);
+  return !!city&&normText(p.city).split(/[,·|]/)[0].trim()===city;
+}
+function plansNearMe(){return allPlans().sort((a,b)=>Number(localPlan(b))-Number(localPlan(a)))}
+function isCreator(p){return p?.createdBy===myUid()}
+function isAttending(id){return state.attending?.[sk(id)]===id}
+function mayJoinChat(p){return p&&visibilityReady()&&(isCreator(p)||isAttending(p.id))}
+function dateLabel(p){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(p.when))return p.when;
+  return endDate(p.when).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})+(p.hour?' · '+p.hour+' h':'');
+}
+function validTicket(v){
+  if(!v)return '';
+  try{
+    const u=new URL(/^[a-z][\w+.-]*:/i.test(v)?v:'https://'+v);
+    return ['http:','https:'].includes(u.protocol)&&u.hostname.includes('.')&&!u.username&&!u.password?u.href:'';
+  }catch{return ''}
+}
+function ticketButton(p){
+  const link=validTicket(p.ticketsUrl);
+  const fallback='https://www.google.com/search?q='+encodeURIComponent(p.title+' entradas '+p.city);
+  return `<a data-act="tickets" class="pa-btn pa-outline ticket" href="${esc(link||fallback)}" rel="noopener noreferrer" target="_blank">${link?'Entradas / página oficial':'Buscar entradas'}</a>`;
+}
+function joinButton(p){
+  return `<button ${action('attend',p.id)} class="btn-att ${isAttending(p.id)?'btn-att-in':'btn-att-go'}">${isAttending(p.id)?'✓ Voy a ir · Darme de baja':'+ Sumarme al plan'}</button>`;
+}
+function renderPlansMini(){
+  const plans=plansNearMe(),note=$('homePlansNote');
+  const city=searchOrigin().city;
+  note.textContent=errors.has('events')?'No se pudieron cargar los planes de la comunidad.':
+    city&&!plans.some(localPlan)&&plans.length?'Todavía no hay planes en '+city+'. Te mostramos otras opciones.':'';
+  note.style.display=note.textContent?'block':'none';
+  $('homePlans').innerHTML=plans.map(p=>`<div class="plan-chip" ${action('event',p.id)}>
+    <div class="plan-chip-img">${photo(p.img,'card-photo')}<div class="plan-chip-cat">${esc(p.category)}</div></div>
+    <div class="plan-chip-body"><div class="plan-chip-title">${esc(p.ico)} ${esc(p.title)}</div><div class="plan-chip-date">${esc(dateLabel(p))}</div></div>
+  </div>`).join('')||'<p class="loc-note">Por ahora no hay planes vigentes.</p>';
+}
+function myPlans(){
+  return allPlans().filter(p=>isCreator(p)||isAttending(p.id));
+}
+function planRow(p){
+  return `<div class="mpc-item" ${action('event',p.id)}>
+     ${photo(p.img,'mpc-thumb')}<div class="mpc-info"><div class="mpc-name">${esc(p.title)}</div>
+     <div class="mpc-meta">${esc(dateLabel(p))} · ${esc(p.city)}${isCreator(p)?' · Creado por vos':''}</div></div>
+     <div class="mpc-acts"><button class="mpc-btn mpc-btn-chat" ${action('group',p.id)}>Grupo</button>
+     ${isAttending(p.id)?`<button class="mpc-btn mpc-btn-leave" ${action('attend',p.id)}>Baja</button>`:''}
+     <button class="mpc-btn mpc-btn-ver" ${action('event',p.id)}>Ver</button></div></div>`;
+}
+function renderMePlansCard(){
+  const plans=myPlans();
+  $('mePlansCard').innerHTML=`<div class="mpc"><div class="mpc-head"><div class="mpc-title">Mis planes</div><div class="mpc-badge">${plans.length}</div></div>
+    ${plans.map(planRow).join('')||'<div class="mpc-empty">Todavía no tenés planes.</div>'}
+    <button class="loc-action" onclick="go('plans')">Explorar planes</button></div>`;
+}
+function renderPlans(){
+  const mine=myPlans();
+  $('myPlansSection').style.display=mine.length?'block':'none';
+  $('myPlansList').innerHTML=mine.map(planRow).join('');
+  $('plansList').innerHTML=plansNearMe().map(p=>`<div class="plan-card" ${action('event',p.id)}>
+    ${photo(p.img,'plan-card-img')}
+    <div class="plan-card-body"><div class="plan-card-cat">${esc(p.category)}</div>
+      <div class="plan-card-title">${esc(p.ico)} ${esc(p.title)}</div>
+      <div class="plan-card-meta"><span>📍 ${esc(p.city)}</span><span>📅 ${esc(dateLabel(p))}</span></div>
+      <div class="plan-card-desc">${esc(p.desc)}</div>${joinButton(p)}${ticketButton(p)}
+    </div></div>`).join('')||'<p class="loc-note">Todavía no hay planes vigentes.</p>';
+}
+function eventPanel(id){
+  const p=allPlans().find(x=>x.id===id);
+  if(!p){$('panelContent').innerHTML='<p class="loc-note">Este plan ya no está disponible.</p>';return}
+  $('panelContent').innerHTML=`${photo(p.img,'panel-img')}<div class="plan-card-cat">${esc(p.category)}</div>
+    <div class="panel-name">${esc(p.title)}</div>
+    <div class="panel-sub">📍 ${esc(p.city)} · ${esc(dateLabel(p))}</div>
+    <div class="panel-bio">${esc(p.desc)}</div>
+    <div class="panel-acts">${joinButton(p)}${ticketButton(p)}
+      ${mayJoinChat(p)?`<button class="pa-btn pa-surface" ${action('group',p.id)}>💬 Chat grupal del evento</button>`:'<p class="loc-note">Sumate al plan para entrar al chat grupal.</p>'}</div>`;
+}
+async function attendEvent(id){
+  if(!allPlans().some(p=>p.id===id)||errors.has('attending')||loading.has('attending'))return toast('No pudimos consultar tu asistencia.');
+  const had=isAttending(id);
+  await perform('attend:'+id,async valid=>{
+    await set(ref(db,'attending/'+myUid()+'/'+sk(id)),had?null:id);
+    if(valid())toast(had?'Te diste de baja del plan.':'¡Te sumaste al plan!');
+  },'No se pudo cambiar tu asistencia.');
+}
+function createPanel(){
+  $('panelContent').innerHTML=`
+    <div class="panel-name">Crear un plan</div><div class="panel-sub">Visible para toda la comunidad</div>
+    <div class="fg"><label>Título *</label><input id="evTitle" maxlength="120" placeholder="Ej. Noche de tango en San Telmo"></div>
+    <div class="fg"><label>Fecha *</label><input id="evWhen" type="date" min="${todayKey()}"></div>
+    <div class="fg"><label>Hora (opcional)</label><input id="evHour" type="time"></div>
+    <div class="fg"><label>Ciudad y lugar *</label><input id="evCity" maxlength="120" placeholder="Buenos Aires · Bar El Federal"></div>
+    <div class="fg"><label>Categoría</label><select id="evCat"><option>Gastronomía</option><option>Música</option><option>Arte y cultura</option><option>Deportes</option><option>Viajes</option><option>Teatro</option><option>Otro</option></select></div>
+    <div class="fg"><label>Descripción</label><textarea id="evDesc" maxlength="400"></textarea></div>
+    <div class="fg"><label>Entradas o página oficial (opcional)</label><input id="evTickets" maxlength="300" placeholder="https://..."></div>
+    <button id="publish" class="auth-submit" onclick="window._saveEvent()">Publicar plan</button>`;
+}
+window._saveEvent=async function(){
+  const title=san($('evTitle').value,120),when=$('evWhen').value,city=san($('evCity').value,120),hour=$('evHour').value;
+  if(!title||!when||!city)return toast('Completá el título, la fecha y el lugar.');
+  if(when<todayKey()||!$('evWhen').checkValidity()||(hour&&new Date(when+'T'+hour).getTime()<Date.now()))return toast('Elegí una fecha y hora futuras.');
+  const raw=$('evTickets').value.trim(),ticketsUrl=validTicket(raw);
+  if(raw&&!ticketsUrl)return toast('Revisá el enlace de entradas.');
+  const id='custom_'+push(ref(db,'events')).key,route=topRoute(),button=$('publish');
+  const plan={id,title,when,hour,city,category:$('evCat').value,desc:san($('evDesc').value,400),ticketsUrl,
+    img:'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=900&auto=format&fit=crop',ico:'📅',
+    createdBy:myUid(),creatorName:pName(myProfile()),createdAt:new Date().toISOString()};
+  button.disabled=true;
+  await perform('publish',async valid=>{
+    await set(ref(db,'events/'+sk(id)),plan);
+    if(valid()){if(topRoute()===route)closePanel();toast('Plan publicado.')}
+  },'No se publicó. Conservamos el formulario para que puedas reintentar.');
+  button.disabled=false;
+};
+window._attendEvent=attendEvent;
+
+
+
+/* Chat e índice comparten una actualización. El texto queda disponible si falla el envío. */
+const chatKey=(a,b)=>[sk(a),sk(b)].sort().join('_');
+const conversationPath=(kind,id)=>kind==='chat'?'chats/'+chatKey(myUid(),id):'eventChats/'+sk(id)+'/messages';
+function inboxItems(){
+  return entries(state.inbox).filter(([k,item])=>idOK(item?.id)&&k===sk(item.id)&&!excluded(item.id))
+    .map(([,item])=>item).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+}
+function unread(item){
+  return item.fromUid!==myUid()&&!!item.fromUid&&item.at>(state.read?.[sk(item.id)]||'');
+}
+function updateMsgDot(){
+  $('msgDot').classList.toggle('show',visibilityReady()&&inboxItems().some(unread));
+}
+function markRead(){
+  if(!liveChat||liveChat.kind!=='chat'||document.hidden||topRoute()?.type!=='chat')return;
+  const id=liveChat.id,item=state.inbox?.[sk(id)];
+  if(!item||!unread(item)||!liveChat.ready||liveChat.reading===item.at||loading.has('read'))return;
+  const token=session;liveChat.reading=item.at;
+  set(ref(db,'readAt/'+sk(myUid())+'/'+sk(id)),item.at).catch(()=>{
+    if(token===session){errors.add('read');notice()}
+  });
+}
+function renderMessages(){
+  const list=$('msgList');
+  const info=errors.has('inbox')?'No pudimos cargar las conversaciones.':
+    loading.has('inbox')||!visibilityReady()?'Cargando mensajes…':'';
+  if(info){list.innerHTML=`<p class="loc-note">${info}</p>`;return}
+  const rows=inboxItems();
+  list.innerHTML=rows.map(item=>{
+    const p=profileById(item.id),when=new Date(item.at);
+    const time=isNaN(when)?'':todayKey(when)===todayKey()?when.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}):when.toLocaleDateString('es-AR');
+    return `<div class="msg-item ${unread(item)?'new':''}" ${action('chat',item.id)}>
+      ${photo(pImg(p)||item.img,'msg-av')}<div class="msg-info"><div class="msg-name">${esc(p?pName(p):item.name||'Perfil')}</div>
+      <div class="msg-prev">${esc(item.lastText)}</div></div><div class="msg-time">${esc(time)}</div></div>`;
+  }).join('')||'<div class="empty"><p>Todavía no tenés mensajes.<br>Cuando ambos se envíen un diamante podrán conversar.</p></div>';
+}
+function allowHistory(id){return visibilityReady()&&!excluded(id)&&!!state.inbox?.[sk(id)]}
+function openChat(id,replace=false){
+  if(excluded(id)||!visibilityReady())return toast('Este perfil no está disponible.');
+  if(!hasMatch(id)&&!allowHistory(id))return toast('Para chatear, ambos tienen que enviarse un diamante.');
+  visit('chat',id,replace);
+}
+function openGroup(id){
+  if(!mayJoinChat(allPlans().find(p=>p.id===id)))return toast('Sumate a este plan para entrar al grupo.');
+  visit('eventChat',id);
+}
+function leaveChat(){
+  if(!liveChat)return;
+  const {unsubscribe,input,box,path}=liveChat;
+  if(input.value)drafts.set(path,input.value);else drafts.delete(path);
+  if(unsubscribe)unsubscribe();
+  input.value='';input.style.height='auto';box.replaceChildren();
+  liveChat=null;
+}
+function access(kind,id){
+  if(kind==='eventChat')return mayJoinChat(allPlans().find(x=>x.id===id))?'write':'none';
+  if(excluded(id))return 'none';
+  return hasMatch(id)?'write':allowHistory(id)?'read':'none';
+}
+function checkChatAccess(){
+  if(!liveChat)return;
+  const {id,kind}=liveChat,mode=access(kind,id);
+  if(mode==='none'){
+    const {box,input,path}=liveChat;leaveChat();drafts.delete(path);
+    box.innerHTML='<p class="loc-note">Esta conversación ya no está disponible.</p>';
+    input.disabled=true;input.nextElementSibling.disabled=true;
+    return;
+  }
+  if(liveChat.ready){
+    liveChat.input.disabled=mode!=='write';
+    liveChat.input.nextElementSibling.disabled=mode!=='write'||busy('send:'+liveChat.path);
+    if(kind==='eventChat')paintMessages(liveChat);
+    markRead();
+  }
+}
+function paintMessages(chat){
+  const {box,kind}=chat,wasBottom=box.scrollHeight-box.scrollTop-box.clientHeight<70;
+  const messages=chat.messages.filter(m=>m&&typeof m.text==='string'&&idOK(m.fromUid)&&!excluded(m.fromUid))
+    .sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  box.innerHTML=messages.map(m=>{
+    const mine=m.fromUid===myUid();
+    const head=kind==='eventChat'&&!mine?`<button class="ev-msg-name" ${action('person',m.fromUid)}>${esc(m.fromName||'Participante')}</button>`:'';
+    return `<div class="bubble ${mine?'mine':'theirs'}">${head}${esc(m.text)}<div class="btime">${esc(m.time)}</div></div>`;
+  }).join('')||'<div class="empty"><p>¡Rompé el hielo con el primer mensaje!</p></div>';
+  if(access(kind,chat.id)==='read')box.insertAdjacentHTML('beforeend','<p class="loc-note">Historial disponible. Para volver a escribir se necesita interés mutuo.</p>');
+  if(wasBottom||!chat.painted||chat.justSent)box.scrollTop=box.scrollHeight;
+  chat.painted=true;chat.justSent=false;
+}
+async function mountChat(kind,id){
+  if(liveChat?.id===id&&liveChat.kind===kind){checkChatAccess();return}
+  leaveChat();
+  const group=kind==='eventChat',p=group?allPlans().find(x=>x.id===id):profileById(id)||state.inbox?.[sk(id)];
+  const box=$(group?'evChatBox':'chatBox'),input=$(group?'evChatInput':'chatInput');
+  const path=conversationPath(kind,id);
+  const chat={kind,id,box,input,path,ready:false,messages:[]};liveChat=chat;
+  $(group?'evChatName':'chatName').textContent=group?p?.title||'Plan':pName(p);
+  setAvatar(group?'evChatImg':'chatAvatar',pImg(p));
+  input.value=drafts.get(path)||'';input.readOnly=busy('send:'+path);input.disabled=true;input.nextElementSibling.disabled=true;
+  box.innerHTML='<p class="loc-note">Cargando mensajes…</p>';
+  if(access(kind,id)==='none'){checkChatAccess();return}
+  function fail(){
+    if(chat!==liveChat)return;
+    chat.ready=false;input.disabled=true;input.nextElementSibling.disabled=true;
+    box.innerHTML='<p class="loc-note">No pudimos cargar esta conversación. Volvé a abrirla para reintentar.</p>';
+  }
+  try{
+    if(!group){
+      const [a,b]=[sk(myUid()),sk(id)].sort();
+      await set(ref(db,'chatKeys/'+a+'_'+b),{a,b});
+      if(chat!==liveChat)return;
+    }
+    chat.unsubscribe=onValue(ref(db,path),snap=>{
+      if(chat!==liveChat)return;
+      chat.messages=Object.values(snap.val()||{});chat.ready=true;
+      if(!group)paintMessages(chat);
+      checkChatAccess();
+    },fail);
+  }catch{fail()}
+}
+async function sendMessage(kind){
+  const chat=liveChat;
+  if(!chat||!chat.ready||chat.kind!==kind||topRoute()?.type!==kind)return;
+  const {path,input,id}=chat,key='send:'+path,text=san(input.value,1000),uid=myUid();
+  if(!text||busy(key)||access(kind,id)!=='write')return;
+  const now=new Date(),msg={fromUid:uid,fromName:pName(myProfile()),text,time:now.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),at:now.toISOString()};
+  const changes={[path+'/'+push(ref(db,path)).key]:msg};
+  if(kind==='chat'){
+    const index={lastText:text,at:msg.at,fromUid:uid};
+    changes['chatIndex/'+sk(uid)+'/'+sk(id)]={...index,id,name:pName(profileById(id))};
+    changes['chatIndex/'+sk(id)+'/'+sk(uid)]={...index,id:uid,name:msg.fromName};
+  }
+  const old=input.value;input.readOnly=true;input.nextElementSibling.disabled=true;chat.justSent=true;
+  await perform(key,async valid=>{
+    await rootUpdate(changes);
+    if(!valid())return;
+    if(drafts.get(path)===old)drafts.delete(path);
+    if(liveChat?.path===path&&liveChat.input.value===old){input.value='';input.style.height='auto'}
+  },'No se envió el mensaje. Podés reintentar.');
+  if(liveChat?.path===path){liveChat.input.readOnly=false;checkChatAccess()}
+}
+window.deleteCurrentChat=async function(){
+  const c=liveChat,uid=myUid();
+  if(!c||c.kind!=='chat'||!c.ready||busy('send:'+c.path)||!confirm('¿Eliminar la conversación para ambos? No se puede deshacer.'))return;
+  const a=sk(uid),b=sk(c.id);
+  await perform('delete:'+c.path,async valid=>{
+    await rootUpdate({[c.path]:null,['chatIndex/'+a+'/'+b]:null,['chatIndex/'+b+'/'+a]:null});
+    if(!valid())return;
+    drafts.delete(c.path);if(topRoute()?.type==='chat'&&topRoute().id===c.id){c.input.value='';backScreen()}
+    toast('Conversación eliminada.');
+  },'No se pudo eliminar la conversación.');
+};
+Object.assign(window,{_startChat:openChat,_openEventChat:openGroup,sendMsg:()=>sendMessage('chat'),sendEventMsg:()=>sendMessage('eventChat')});
+
+
+/* Ubicación del dispositivo, ciudad del perfil y Modo viaje */
+function renderLocationStatus(){
+  const area=searchOrigin(),travel=area.type==='travel',live=area.type==='gps';
+  const city=[area.city,area.country].filter(Boolean).join(', ');
+  const fromCity=live&&area.city?Math.round(kmBetween(area.point,catalogCity(area.city,area.country))):0;
+  const reference=fromCity>1?'A unos '+fromCity+' km de ':'Cerca de ';
+  const state=travel?'Modo viaje · '+city:gps.pending?'Buscando ubicación…':
+    live?(area.city?'GPS · '+reference+city:'GPS · '+(area.country?'Filtro de país: '+area.country:'Ubicación actual')):
+    (city?'Perfil · '+city:'Sin ubicación');
+  const note=[gps.error,gps.sync].filter(Boolean).join(' ');
+  $('cityTop').textContent=state;
+  $('profileArea').textContent=state;
+  $('homeLocationNote').textContent=$('profilesLocationNote').textContent=note;
+  $('meqGpsSub').textContent=gps.pending?'Buscando…':travel?'Viaje · '+area.city:live?'GPS activo':gps.error?'Revisar GPS':'Usar GPS';
+  $('homeProfilesTitle').textContent=area.point?'Perfiles por cercanía':'Perfiles destacados';
+  if(!$('locationTools'))return;
+  $('locationLabel').textContent=state;
+  $('locationNote').textContent=note;
+  const btn=$('gpsButton');
+  btn.disabled=gps.pending||!profileReady;
+  btn.textContent=gps.pending?'Buscando…':travel?'Volver a mi ubicación real':live?'Actualizar mi ubicación':'Usar mi ubicación actual';
+  $('cityButton').disabled=!profileReady;
+  $('cityButton').textContent=travel?'Salir del viaje y usar mi ciudad':'Usar solo la ciudad del perfil';
+  $('locationHint').textContent=travel?'El GPS queda en pausa durante el viaje.':
+    'Con tu permiso, la ubicación se actualiza mientras usás la app. Se guarda una posición redondeada para ordenar perfiles.'+
+    (live&&!area.city?' No reconocimos la zona. Usamos el país de tu perfil como filtro.':'');
+}
+function refreshArea(){
+  updateHeader();
+  const page=document.querySelector('.screen.active')?.id;
+  if(page==='home')renderHome();
+  if(page==='profiles')renderProfilesGrid();
+  if(page==='me')updateMeScreen();
+  if(page==='plans')renderPlans();
+}
+function stopGPS(){
+  gps.request++;
+  if(gps.watch!=null)navigator.geolocation?.clearWatch(gps.watch);
+  gps.watch=null;gps.pending=false;
+}
+function homeFields(){
+  const p=myProfile(),travel=p.travelMode?.active;
+  const city=(travel&&p.realCity)||p.city||p.c||'';
+  const country=(travel?p.realCountry:p.country)||catalogCity(city)?.country||'';
+  return {city,c:city,country};
+}
+function saveArea(patch){
+  // Actualización parcial. Nunca reenviar datos, foto o preferencias desde el GPS.
+  const uid=myUid(),revision=++gps.revision;
+  patch.realLocation=null;
+  profileData={...myProfile(),...patch};
+
+  gps.sync='';
+  refreshArea();
+  writeProfile(uid,patch).catch(()=>{
+    if(revision!==gps.revision||uid!==myUid())return;
+    gps.sync='La ubicación cambió solo en este dispositivo. No pudimos sincronizarla.';
+    renderLocationStatus();
+  });
+}
+function geoFailure(message){
+  stopGPS();gps.fix=null;gps.error=message;
+  refreshArea();
+}
+function startGPS(manual=false){
+  if(!profileReady||!myUid()||document.hidden)return;
+  if(!manual&&(myProfile().travelMode?.active||myProfile().gpsDisabled))return;
+  stopGPS();
+  if(!window.isSecureContext)return geoFailure('Abrí FortyUp por HTTPS para usar tu ubicación.');
+  if(!navigator.geolocation?.watchPosition)return geoFailure('Este navegador no ofrece ubicación. Podés usar tu ciudad o el Modo viaje.');
+  const ticket=gps.request,uid=myUid();
+  const valid=()=>ticket===gps.request&&myUid()===uid&&!document.hidden;
+  gps.pending=true;gps.error='';
+  renderLocationStatus();
+  function fail(err){
+    if(!valid())return;
+    const errors={1:'Permiso de ubicación bloqueado. Habilitalo en los permisos del sitio y volvé a intentar.',
+      2:'No hay ubicación disponible. Revisá que esté activada en el teléfono.',
+      3:'Se agotó el tiempo para obtener tu ubicación. Volvé a intentar.'};
+    // Un cambio de antena o de red puede producir un error antes de la nueva posición.
+    if((err?.code===2||err?.code===3)&&!myProfile().travelMode?.active&&!myProfile().gpsDisabled){
+      gps.fix=null;gps.pending=false;gps.error=errors[err.code];
+      refreshArea();return;
+    }
+    geoFailure(errors[err?.code]||'No pudimos obtener tu ubicación. Volvé a intentar.');
+  }
+  function receive(pos){
+    if(!valid())return;
+    const point={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    if(!validPoint(point))return fail({code:2});
+    const first=gps.pending;
+    gps.pending=false;gps.error='';
+    const previous=gps.fix;
+    gps.fix={lat:Number(point.lat.toFixed(2)),lng:Number(point.lng.toFixed(2)),at:new Date().toISOString(),source:'gps'};
+    // Evitar nuevas escrituras por variaciones pequeñas de la señal.
+    if(!first&&previous?.lat===gps.fix.lat&&previous?.lng===gps.fix.lng)return;
+    const patch={location:gps.fix,gpsDisabled:false};
+    if(myProfile().travelMode?.active){
+      Object.assign(patch,homeFields(),{travelMode:{active:false},realCity:null,realCountry:null});
+    }
+    saveArea(patch);
+    if(first&&manual&&topRoute()?.type==='location')closePanel();
+  }
+  try{
+    gps.watch=navigator.geolocation.watchPosition(receive,fail,{enableHighAccuracy:true,timeout:18000,maximumAge:0});
+  }catch{fail({code:2})}
+}
+async function resumeGPS(){
+  if(!profileReady||!myUid()||document.hidden||myProfile().travelMode?.active||
+      myProfile().gpsDisabled||gps.watch!=null||gps.pending)return;
+  const ticket=gps.request;
+  let perm;
+  try{perm=await navigator.permissions.query({name:'geolocation'})}
+  catch{
+    // Sin Permissions API, reanudar solo si el usuario ya había activado el GPS en esta sesión.
+    if(gps.fix&&ticket===gps.request)startGPS();
+    return;
+  }
+  if(ticket!==gps.request||document.hidden)return;
+  if(perm.state==='granted')startGPS();
+  else if(perm.state==='denied')geoFailure('Ubicación bloqueada. Revisá los permisos del sitio para usar el GPS.');
+  else{gps.fix=null;gps.error='';refreshArea()}
+}
+function updateGPS(){startGPS(true)}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)stopGPS();
+  else resumeGPS();
+});
+window.addEventListener('pagehide',stopGPS);
+window.addEventListener('pageshow',resumeGPS);
+
+window.useProfileCity=function(){
+  if(!profileReady)return;
+  const base=homeFields();
+  stopGPS();gps.fix=null;gps.error='';
+  saveArea({...base,realCity:null,realCountry:null,travelMode:{active:false},gpsDisabled:true,
+    location:cityPoint(catalogCity(base.city,base.country))});
+  closePanel();
+};
+function locationPanel(){
+  $('panelContent').innerHTML=`
+    <div class="panel-name">Ubicación</div>
+    <div id="locationTools">
+      <div id="locationLabel" class="loc-note"></div>
+      <div id="locationHint" class="loc-note"></div>
+      <div id="locationNote" class="loc-note warning" role="status"></div>
+      <button id="gpsButton" class="auth-submit" onclick="updateGPS()"></button>
+      <button id="cityButton" class="pa-btn pa-surface" onclick="useProfileCity()"></button>
+    </div>
+    <div class="fg"><label for="travelCityInput">Modo viaje · Buscá una ciudad o un país</label>
+      <input id="travelCityInput" type="search" placeholder="Ej. Madrid" autocomplete="off" oninput="searchTravelCity(this.value)">
+    </div>
+    <div id="travelCityResults"></div>`;
+  renderLocationStatus();
   $('profilePanel').classList.add('open');
 };
-window._activateTravelMode=function(cityName){
-  const c=CITIES.find(x=>x.name===cityName);if(!c)return;
-  activateTravelMode(c);
+window.searchTravelCity=function(value){
+  const q=normText(value);
+  const cities=q?CITIES.filter(c=>normText(c.name).includes(q)||normText(c.country).includes(q)).slice(0,8):[];
+  $('travelCityResults').innerHTML=cities.length?cities.map(c=>`<button class="msg-item" onclick="window._activateTravelMode('${esc(c.name)}')">
+    <span class="msg-info"><span class="msg-name">${esc(c.name)}</span> · <span class="msg-prev">${esc(c.country)}</span></span>
+  </button>`).join(''):q?'<p class="loc-note">No encontré esa ciudad.</p>':'';
 };
-async function activateTravelMode(c){
-  const p=myProfile();
-  const realCity=p.travelMode?.active?(p.realCity??p.city):p.city;
-  const realCountry=p.travelMode?.active?(p.realCountry??p.country):p.country;
-  const updated={...p,realCity,realCountry,country:c.country,city:c.name,c:c.name,
-    location:{lat:c.lat,lng:c.lng,at:new Date().toISOString()},
-    travelMode:{active:true,city:c.name,country:c.country,at:new Date().toISOString()}};
-  profileData=updated;lss('fu_profile_'+myUid(),updated);
-  try{await set(userRef(myUid()),updated)}catch{}
-  toast(`✈️ Modo viaje: ahora ves ${c.name} como si estuvieras ahí`);
+window._activateTravelMode=function(cityName){
+  const c=CITIES.find(x=>x.name===cityName);
+  if(!c||!profileReady)return toast('Esperá a que se cargue tu perfil.');
+  const base=homeFields();
+  stopGPS();gps.fix=null;gps.error='';
+  saveArea({realCity:base.city,realCountry:base.country,country:c.country,city:c.name,c:c.name,
+    location:cityPoint(c),
+    travelMode:{active:true,city:c.name,country:c.country,at:new Date().toISOString()}});
   closePanel();
-  const a=document.querySelector('.screen.active');
-  if(a?.id==='home')renderHome();if(a?.id==='profiles')initSwipe();if(a?.id==='plans')renderPlans();
-  updateMeScreen();
-}
+  toast('Modo viaje · '+c.name);
+};
 
-window.toast=toast;window.updateGPS=updateGPS;window.showFavs=showFavs;window.showEditPanel=showEditPanel;window.showSecurityPanel=showSecurityPanel;window.openTerms=openTerms;window.closeTerms=closeTerms;window.openPrivacy=openPrivacy;window.closePrivacy=closePrivacy;
-window.renderMePlansCard=renderMePlansCard;
+
+/* Acceso mediante teclado, botón Atrás y gesto del navegador */
+function makeBack(){
+  const b=document.createElement('button');b.className='chat-back sheet-back';b.setAttribute('aria-label','Volver');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+  b.onclick=backScreen;return b;
+}
+for(const t of document.querySelectorAll('#profiles .tb,#me .tb,#plans .tb,#messages .tb'))t.prepend(makeBack());
+for(const t of document.querySelectorAll('.panel-sheet,.terms-sheet')){
+  const bar=document.createElement('div');bar.className='sheet-head';bar.append(makeBack());
+  t.querySelector('.handle').replaceWith(bar);
+}
+function interactive(node){
+  for(const el of node.querySelectorAll('.fg label')){
+    const input=el.nextElementSibling;
+    if(input?.id)el.htmlFor=input.id;
+  }
+  for(const el of node.querySelectorAll('div[onclick]:not(.panel-ov,.auth-ov,.terms-modal),a[onclick],span[onclick],img[onclick],[data-act]:not(button,a)')){
+    if(!el.hasAttribute('role')){el.setAttribute('role','button');el.tabIndex=0}
+  }
+}
+interactive(document);
+const uiObserver=new MutationObserver(records=>{
+  for(const rec of records)for(const n of rec.addedNodes)if(n.nodeType===1){
+    if(n.matches('[data-act]:not(button,a)')){n.tabIndex=0;n.setAttribute('role','button')}
+    interactive(n);
+  }
+});
+uiObserver.observe(document.body,{childList:true,subtree:true});
+document.addEventListener('error',e=>{
+  if(e.target instanceof HTMLImageElement&&e.target.getAttribute('src'))e.target.removeAttribute('src');
+},true);
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&profileReady){
+    afterMidnight();markRead();
+    const user=currentUser;
+    user.reload?.().then(()=>{if(user===currentUser){$('verification').textContent=user.emailVerified?'Email verificado':'Email sin verificar';if(topRoute()?.type==='security')redrawPanel()}}).catch(()=>{});
+  }
+});
+window.addEventListener('online',notice);window.addEventListener('offline',notice);
+const limit=new Date();limit.setFullYear(limit.getFullYear()-40);
+$('rBirth').min='1900-01-01';$('rBirth').max=todayKey(limit);
+$('citySuggestions').innerHTML=CITIES.map(c=>`<option value="${esc(c.name)}">`).join('');
+onAuthStateChanged(auth,async user=>{
+  try{await loadSession(user)}
+  finally{clearTimeout(window.loadWatchdog);$('appLoader').classList.add('out');setTimeout(()=>$('appLoader').style.display='none',450)}
+},()=>{$('loaderError').hidden=false});
+
+
 </script>
 </body>
 </html>
